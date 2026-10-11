@@ -32,8 +32,9 @@ def _needs_escape(text: str, i: int) -> bool:
         return True
     if 0xFB50 <= ord(c) <= 0xFEFF:  # presentation forms: look like base letters
         return True
-    if cat.startswith("M"):  # a lone combining mark renders on the previous char
-        return True
+    if cat.startswith("M"):  # a *lone* combining mark would render on the quote/space before it
+        prev_cat = unicodedata.category(text[i - 1]) if i else "Zs"
+        return not (prev_cat.startswith("L") or prev_cat.startswith("M"))
     prev_c = text[i - 1] if i else ""
     next_c = text[i + 1] if i + 1 < len(text) else ""
     return prev_c == "-" or next_c == "-"  # regex range endpoint
