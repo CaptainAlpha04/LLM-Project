@@ -109,8 +109,12 @@ def merges_report(tok: BPETokenizer, frequent_words: set[str]) -> dict:
         rebuilds_letter = a < 256 and b < 256 and valid and len(bts.decode("utf-8")) == 1
         if rebuilds_letter:
             letter_rebuilds.append(k)
-        word = bts.decode("utf-8").strip() if valid else ""
-        if first_word is None and word in frequent_words and len(word) >= 2:
+        # A "whole word" token is a space-prefixed token whose text is a
+        # frequent standalone word. Fragments such as the "ور" of "اور" also
+        # occur as standalone strings, so we require the leading space that
+        # GPT-2-style pre-tokenisation gives to word-initial tokens.
+        text = bts.decode("utf-8") if valid else ""
+        if first_word is None and text.startswith(" ") and text[1:] in frequent_words and len(text) >= 3:
             first_word = {"merge": k, "token": _describe(bts)}
         if k <= 50 or k % 5000 == 0:
             rows.append({
@@ -182,7 +186,7 @@ def main() -> None:
     tok = BPETokenizer.load(args.tokenizer)
     test = load_test(args.test, args.max_test_mb)
     word_freq = Counter(w for w in regex.findall(r"[\p{L}\p{M}\u200c]+", test))
-    frequent = {w for w, c in word_freq.items() if c >= 50}
+    frequent = {w for w, _ in word_freq.most_common(1000)}  # the 1,000 most frequent words
 
     results: dict = {"tokenizer": str(args.tokenizer), "test_chars": len(test)}
     results["q1"] = merges_report(tok, frequent)
