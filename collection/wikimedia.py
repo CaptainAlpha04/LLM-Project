@@ -28,7 +28,7 @@ import bz2
 import os
 import re
 import sys
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET  # hardened against XXE / entity expansion
 from collections.abc import Iterator
 from multiprocessing import Pool
 from pathlib import Path
