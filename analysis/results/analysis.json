@@ -1,0 +1,2179 @@
+{
+  "tokenizer": "artifacts\\urdu_bpe_50k.json",
+  "test_chars": 11809845,
+  "q1": {
+    "listed_merges": [
+      {
+        "merge": 1,
+        "id": 257,
+        "left": "0xd8",
+        "right": "0xa7",
+        "token": "ا",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER ALEF"
+        ]
+      },
+      {
+        "merge": 2,
+        "id": 258,
+        "left": "0xdb",
+        "right": "0x8c",
+        "token": "ی",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER FARSI YEH"
+        ]
+      },
+      {
+        "merge": 3,
+        "id": 259,
+        "left": "␣",
+        "right": "0xd8",
+        "token": "0x20 d8",
+        "valid_utf8": false,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 4,
+        "id": 260,
+        "left": "0xda",
+        "right": "0xa9",
+        "token": "ک",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER KEHEH"
+        ]
+      },
+      {
+        "merge": 5,
+        "id": 261,
+        "left": "␣",
+        "right": "0xd9",
+        "token": "0x20 d9",
+        "valid_utf8": false,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 6,
+        "id": 262,
+        "left": "0xd8",
+        "right": "0xb1",
+        "token": "ر",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER REH"
+        ]
+      },
+      {
+        "merge": 7,
+        "id": 263,
+        "left": "0xd9",
+        "right": "0x88",
+        "token": "و",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER WAW"
+        ]
+      },
+      {
+        "merge": 8,
+        "id": 264,
+        "left": "0xdb",
+        "right": "0x81",
+        "token": "ہ",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER HEH GOAL"
+        ]
+      },
+      {
+        "merge": 9,
+        "id": 265,
+        "left": "0xdb",
+        "right": "0x92",
+        "token": "ے",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER YEH BARREE"
+        ]
+      },
+      {
+        "merge": 10,
+        "id": 266,
+        "left": "␣",
+        "right": "ک",
+        "token": "␣ک",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER KEHEH"
+        ]
+      },
+      {
+        "merge": 11,
+        "id": 267,
+        "left": "0xd9",
+        "right": "0x86",
+        "token": "ن",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER NOON"
+        ]
+      },
+      {
+        "merge": 12,
+        "id": 268,
+        "left": "ا",
+        "right": "0xd8",
+        "token": "0xd8 a7 d8",
+        "valid_utf8": false,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 13,
+        "id": 269,
+        "left": "0xd9",
+        "right": "0x84",
+        "token": "ل",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER LAM"
+        ]
+      },
+      {
+        "merge": 14,
+        "id": 270,
+        "left": "0xd9",
+        "right": "0x85",
+        "token": "م",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER MEEM"
+        ]
+      },
+      {
+        "merge": 15,
+        "id": 271,
+        "left": "0xda",
+        "right": "0xba",
+        "token": "ں",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER NOON GHUNNA"
+        ]
+      },
+      {
+        "merge": 16,
+        "id": 272,
+        "left": "0x20 d9",
+        "right": "0x85",
+        "token": "␣م",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER MEEM"
+        ]
+      },
+      {
+        "merge": 17,
+        "id": 273,
+        "left": "␣",
+        "right": "ا",
+        "token": "␣ا",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER ALEF"
+        ]
+      },
+      {
+        "merge": 18,
+        "id": 274,
+        "left": "0xd8",
+        "right": "0xaa",
+        "token": "ت",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER TEH"
+        ]
+      },
+      {
+        "merge": 19,
+        "id": 275,
+        "left": "␣",
+        "right": "ہ",
+        "token": "␣ہ",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER HEH GOAL"
+        ]
+      },
+      {
+        "merge": 20,
+        "id": 276,
+        "left": "ی",
+        "right": "ں",
+        "token": "یں",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER FARSI YEH",
+          "ARABIC LETTER NOON GHUNNA"
+        ]
+      },
+      {
+        "merge": 21,
+        "id": 277,
+        "left": "0xd8",
+        "right": "0xb3",
+        "token": "س",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER SEEN"
+        ]
+      },
+      {
+        "merge": 22,
+        "id": 278,
+        "left": "0x20 d8",
+        "right": "0xb3",
+        "token": "␣س",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER SEEN"
+        ]
+      },
+      {
+        "merge": 23,
+        "id": 279,
+        "left": "0xda",
+        "right": "0xbe",
+        "token": "ھ",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER HEH DOACHASHMEE"
+        ]
+      },
+      {
+        "merge": 24,
+        "id": 280,
+        "left": "0xd8",
+        "right": "0xaf",
+        "token": "د",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER DAL"
+        ]
+      },
+      {
+        "merge": 25,
+        "id": 281,
+        "left": "0x20 d8",
+        "right": "0xa8",
+        "token": "␣ب",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER BEH"
+        ]
+      },
+      {
+        "merge": 26,
+        "id": 282,
+        "left": "0xda",
+        "right": "0xaf",
+        "token": "گ",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER GAF"
+        ]
+      },
+      {
+        "merge": 27,
+        "id": 283,
+        "left": "␣ک",
+        "right": "ے",
+        "token": "␣کے",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 28,
+        "id": 284,
+        "left": "␣ک",
+        "right": "ی",
+        "token": "␣کی",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 29,
+        "id": 285,
+        "left": "و",
+        "right": "ر",
+        "token": "ور",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER WAW",
+          "ARABIC LETTER REH"
+        ]
+      },
+      {
+        "merge": 30,
+        "id": 286,
+        "left": "0x20 d9",
+        "right": "0xbe",
+        "token": "␣پ",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER PEH"
+        ]
+      },
+      {
+        "merge": 31,
+        "id": 287,
+        "left": "0x20 d9",
+        "right": "0x86",
+        "token": "␣ن",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER NOON"
+        ]
+      },
+      {
+        "merge": 32,
+        "id": 288,
+        "left": "0x20 d8",
+        "right": "0xaa",
+        "token": "␣ت",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER TEH"
+        ]
+      },
+      {
+        "merge": 33,
+        "id": 289,
+        "left": "0xd8",
+        "right": "0xa8",
+        "token": "ب",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER BEH"
+        ]
+      },
+      {
+        "merge": 34,
+        "id": 290,
+        "left": "ا",
+        "right": "ن",
+        "token": "ان",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER ALEF",
+          "ARABIC LETTER NOON"
+        ]
+      },
+      {
+        "merge": 35,
+        "id": 291,
+        "left": "0xdb",
+        "right": "0x94",
+        "token": "۔",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC FULL STOP"
+        ]
+      },
+      {
+        "merge": 36,
+        "id": 292,
+        "left": "␣",
+        "right": "0xd8 a7 d8",
+        "token": "0x20 d8 a7 d8",
+        "valid_utf8": false,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 37,
+        "id": 293,
+        "left": "0x20 d8",
+        "right": "0xac",
+        "token": "␣ج",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER JEEM"
+        ]
+      },
+      {
+        "merge": 38,
+        "id": 294,
+        "left": "ا",
+        "right": "ر",
+        "token": "ار",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER ALEF",
+          "ARABIC LETTER REH"
+        ]
+      },
+      {
+        "merge": 39,
+        "id": 295,
+        "left": "0x20 d8",
+        "right": "0xaf",
+        "token": "␣د",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER DAL"
+        ]
+      },
+      {
+        "merge": 40,
+        "id": 296,
+        "left": "␣م",
+        "right": "یں",
+        "token": "␣میں",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 41,
+        "id": 297,
+        "left": "0xd9",
+        "right": "0x82",
+        "token": "ق",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER QAF"
+        ]
+      },
+      {
+        "merge": 42,
+        "id": 298,
+        "left": "0xd9",
+        "right": "0xb9",
+        "token": "ٹ",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER TTEH"
+        ]
+      },
+      {
+        "merge": 43,
+        "id": 299,
+        "left": "0x20 d9",
+        "right": "0x88",
+        "token": "␣و",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "SPACE",
+          "ARABIC LETTER WAW"
+        ]
+      },
+      {
+        "merge": 44,
+        "id": 300,
+        "left": "␣ہ",
+        "right": "ے",
+        "token": "␣ہے",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 45,
+        "id": 301,
+        "left": "0xd9",
+        "right": "0x81",
+        "token": "ف",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER FEH"
+        ]
+      },
+      {
+        "merge": 46,
+        "id": 302,
+        "left": "␣ک",
+        "right": "ر",
+        "token": "␣کر",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 47,
+        "id": 303,
+        "left": "0xd8",
+        "right": "0xb9",
+        "token": "ع",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER AIN"
+        ]
+      },
+      {
+        "merge": 48,
+        "id": 304,
+        "left": "و",
+        "right": "ں",
+        "token": "وں",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER WAW",
+          "ARABIC LETTER NOON GHUNNA"
+        ]
+      },
+      {
+        "merge": 49,
+        "id": 305,
+        "left": "0xd9",
+        "right": "0xbe",
+        "token": "پ",
+        "valid_utf8": true,
+        "rebuilds_letter": true,
+        "chars": [
+          "ARABIC LETTER PEH"
+        ]
+      },
+      {
+        "merge": 50,
+        "id": 306,
+        "left": "ا",
+        "right": "ل",
+        "token": "ال",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": [
+          "ARABIC LETTER ALEF",
+          "ARABIC LETTER LAM"
+        ]
+      },
+      {
+        "merge": 5000,
+        "id": 5256,
+        "left": "␣دان",
+        "right": "ش",
+        "token": "␣دانش",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 10000,
+        "id": 10256,
+        "left": "␣اِ",
+        "right": "ل",
+        "token": "␣اِل",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 15000,
+        "id": 15256,
+        "left": "ائی",
+        "right": "دہ",
+        "token": "ائیدہ",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 20000,
+        "id": 20256,
+        "left": "␣توڑ",
+        "right": "تے",
+        "token": "␣توڑتے",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 25000,
+        "id": 25256,
+        "left": "ی",
+        "right": "اب",
+        "token": "یاب",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 30000,
+        "id": 30256,
+        "left": "بہ",
+        "right": "ادر",
+        "token": "بہادر",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 35000,
+        "id": 35256,
+        "left": "␣الق",
+        "right": "ص",
+        "token": "␣القص",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 40000,
+        "id": 40256,
+        "left": "␣سلو",
+        "right": "واک",
+        "token": "␣سلوواک",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      },
+      {
+        "merge": 45000,
+        "id": 45256,
+        "left": "␣دی",
+        "right": "تاہوں",
+        "token": "␣دیتاہوں",
+        "valid_utf8": true,
+        "rebuilds_letter": false,
+        "chars": null
+      }
+    ],
+    "letter_rebuild_merges": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      18,
+      21,
+      23,
+      24,
+      26,
+      33,
+      35,
+      41,
+      42,
+      45,
+      47,
+      49,
+      52,
+      57,
+      59,
+      60,
+      63,
+      73,
+      74,
+      76,
+      90,
+      99,
+      101,
+      105,
+      133,
+      143,
+      150,
+      170,
+      190,
+      197,
+      198,
+      204,
+      275,
+      304,
+      359,
+      360,
+      403,
+      604,
+      613,
+      685,
+      883,
+      1409,
+      1869,
+      2039,
+      2067,
+      2144,
+      2276,
+      3129,
+      3218,
+      3232,
+      3264,
+      3522,
+      3568,
+      4159,
+      4340,
+      4427,
+      4431,
+      5664,
+      5775,
+      6071,
+      6383,
+      6499,
+      7212,
+      7650,
+      8293,
+      8958,
+      10334,
+      11330,
+      12863,
+      13117,
+      15298,
+      15567,
+      16476,
+      17352,
+      17803,
+      18048,
+      18198,
+      18887,
+      19003,
+      19182,
+      20646,
+      20807,
+      21166,
+      21292,
+      21712,
+      22540,
+      23271,
+      23800,
+      24300,
+      24549,
+      26223,
+      26720,
+      28253,
+      28923,
+      29030,
+      29140,
+      29806,
+      29970,
+      29989,
+      30081,
+      31568,
+      31882,
+      33713,
+      34557,
+      34583,
+      34721,
+      36377,
+      36932,
+      37133,
+      37652,
+      37661,
+      38029,
+      38154,
+      38307,
+      39011,
+      39030,
+      39360,
+      39640,
+      40057,
+      40411,
+      41127,
+      41210,
+      41467,
+      42583,
+      43014,
+      43326,
+      43671,
+      43886,
+      43936,
+      44128,
+      44185,
+      44365,
+      44941,
+      45939,
+      47757,
+      47895,
+      48114,
+      49429
+    ],
+    "first_letter_rebuild_merge": 1,
+    "n_letter_rebuilds_in_first_100": 33,
+    "invalid_utf8_tokens": 56,
+    "invalid_utf8_share": 0.0011257865428301469,
+    "first_whole_word": {
+      "merge": 27,
+      "token": "␣کے"
+    },
+    "longest_tokens": [
+      {
+        "id": 49115,
+        "token": "␣cryptocurrencies",
+        "chars": 17
+      },
+      {
+        "id": 45150,
+        "token": "␣الْمُؤْمِنِیْنَ",
+        "chars": 16
+      },
+      {
+        "id": 41422,
+        "token": "................",
+        "chars": 16
+      },
+      {
+        "id": 36675,
+        "token": "۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔",
+        "chars": 16
+      },
+      {
+        "id": 47233,
+        "token": "␣کشمیرمیڈیاسروس",
+        "chars": 15
+      },
+      {
+        "id": 41203,
+        "token": "␣الْمُؤْمِنِینَ",
+        "chars": 15
+      },
+      {
+        "id": 35667,
+        "token": "␣کاربوہائیڈریٹس",
+        "chars": 15
+      },
+      {
+        "id": 27525,
+        "token": "␣انسائیکلوپیڈیا",
+        "chars": 15
+      },
+      {
+        "id": 14665,
+        "token": "␣cryptocurrency",
+        "chars": 15
+      },
+      {
+        "id": 46262,
+        "token": "␣International",
+        "chars": 14
+      },
+      {
+        "id": 44594,
+        "token": "␣انٹرپرینیورشپ",
+        "chars": 14
+      },
+      {
+        "id": 44413,
+        "token": "␣لاہورہائیکورٹ",
+        "chars": 14
+      },
+      {
+        "id": 43369,
+        "token": "␣انانکارپوریٹڈ",
+        "chars": 14
+      },
+      {
+        "id": 42227,
+        "token": "␣غیرجانبدارانہ",
+        "chars": 14
+      },
+      {
+        "id": 37620,
+        "token": "␣پارلیمنٹیرینز",
+        "chars": 14
+      },
+      {
+        "id": 35345,
+        "token": "␣السَّمَاوَاتِ",
+        "chars": 14
+      },
+      {
+        "id": 25110,
+        "token": "␣کاربوہائیڈریٹ",
+        "chars": 14
+      },
+      {
+        "id": 20608,
+        "token": "␣خیبرپختونخواہ",
+        "chars": 14
+      },
+      {
+        "id": 49959,
+        "token": "␣پارلیمنٹرینز",
+        "chars": 13
+      },
+      {
+        "id": 48746,
+        "token": "␣إِبْرَاہِیمَ",
+        "chars": 13
+      }
+    ]
+  },
+  "q2": [
+    {
+      "input": "test.txt",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 2936707,
+      "words": 2514780,
+      "tokens_per_word": 1.1677788911952536,
+      "chars_per_token": 4.0214505566949645,
+      "bytes_per_token": 7.116515539343898
+    },
+    {
+      "input": "test.txt",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 15015372,
+      "words": 2514780,
+      "tokens_per_word": 5.970849139885,
+      "chars_per_token": 0.7865154456379768,
+      "bytes_per_token": 1.391848367126702
+    },
+    {
+      "input": "test.txt",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 10541029,
+      "words": 2514780,
+      "tokens_per_word": 4.19163067942325,
+      "chars_per_token": 1.120367091296305,
+      "bytes_per_token": 1.9826452426987915
+    },
+    {
+      "input": "test.txt",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 3993013,
+      "words": 2514780,
+      "tokens_per_word": 1.587818019866549,
+      "chars_per_token": 2.957621725749453,
+      "bytes_per_token": 5.233922604309077
+    },
+    {
+      "input": "news",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 44,
+      "words": 41,
+      "tokens_per_word": 1.0731707317073171,
+      "chars_per_token": 4.386363636363637,
+      "bytes_per_token": 7.840909090909091
+    },
+    {
+      "input": "news",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 242,
+      "words": 41,
+      "tokens_per_word": 5.902439024390244,
+      "chars_per_token": 0.7975206611570248,
+      "bytes_per_token": 1.4256198347107438
+    },
+    {
+      "input": "news",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 168,
+      "words": 41,
+      "tokens_per_word": 4.097560975609756,
+      "chars_per_token": 1.1488095238095237,
+      "bytes_per_token": 2.0535714285714284
+    },
+    {
+      "input": "news",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 57,
+      "words": 41,
+      "tokens_per_word": 1.3902439024390243,
+      "chars_per_token": 3.3859649122807016,
+      "bytes_per_token": 6.052631578947368
+    },
+    {
+      "input": "news",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 44,
+      "words": 41,
+      "tokens_per_word": 1.0731707317073171,
+      "chars_per_token": 4.386363636363637,
+      "bytes_per_token": 7.840909090909091
+    },
+    {
+      "input": "news",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 242,
+      "words": 41,
+      "tokens_per_word": 5.902439024390244,
+      "chars_per_token": 0.7975206611570248,
+      "bytes_per_token": 1.4256198347107438
+    },
+    {
+      "input": "news",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 168,
+      "words": 41,
+      "tokens_per_word": 4.097560975609756,
+      "chars_per_token": 1.1488095238095237,
+      "bytes_per_token": 2.0535714285714284
+    },
+    {
+      "input": "news",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 57,
+      "words": 41,
+      "tokens_per_word": 1.3902439024390243,
+      "chars_per_token": 3.3859649122807016,
+      "bytes_per_token": 6.052631578947368
+    },
+    {
+      "input": "poetry",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 19,
+      "words": 18,
+      "tokens_per_word": 1.0555555555555556,
+      "chars_per_token": 4.315789473684211,
+      "bytes_per_token": 7.7368421052631575
+    },
+    {
+      "input": "poetry",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 110,
+      "words": 18,
+      "tokens_per_word": 6.111111111111111,
+      "chars_per_token": 0.7454545454545455,
+      "bytes_per_token": 1.3363636363636364
+    },
+    {
+      "input": "poetry",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 80,
+      "words": 18,
+      "tokens_per_word": 4.444444444444445,
+      "chars_per_token": 1.025,
+      "bytes_per_token": 1.8375
+    },
+    {
+      "input": "poetry",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 31,
+      "words": 18,
+      "tokens_per_word": 1.7222222222222223,
+      "chars_per_token": 2.6451612903225805,
+      "bytes_per_token": 4.741935483870968
+    },
+    {
+      "input": "poetry",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 19,
+      "words": 18,
+      "tokens_per_word": 1.0555555555555556,
+      "chars_per_token": 4.315789473684211,
+      "bytes_per_token": 7.7368421052631575
+    },
+    {
+      "input": "poetry",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 110,
+      "words": 18,
+      "tokens_per_word": 6.111111111111111,
+      "chars_per_token": 0.7454545454545455,
+      "bytes_per_token": 1.3363636363636364
+    },
+    {
+      "input": "poetry",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 80,
+      "words": 18,
+      "tokens_per_word": 4.444444444444445,
+      "chars_per_token": 1.025,
+      "bytes_per_token": 1.8375
+    },
+    {
+      "input": "poetry",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 31,
+      "words": 18,
+      "tokens_per_word": 1.7222222222222223,
+      "chars_per_token": 2.6451612903225805,
+      "bytes_per_token": 4.741935483870968
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 40,
+      "words": 24,
+      "tokens_per_word": 1.6666666666666667,
+      "chars_per_token": 3.075,
+      "bytes_per_token": 4.25
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 95,
+      "words": 24,
+      "tokens_per_word": 3.9583333333333335,
+      "chars_per_token": 1.2947368421052632,
+      "bytes_per_token": 1.7894736842105263
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 62,
+      "words": 24,
+      "tokens_per_word": 2.5833333333333335,
+      "chars_per_token": 1.9838709677419355,
+      "bytes_per_token": 2.7419354838709675
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 26,
+      "words": 24,
+      "tokens_per_word": 1.0833333333333333,
+      "chars_per_token": 4.730769230769231,
+      "bytes_per_token": 6.538461538461538
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 40,
+      "words": 24,
+      "tokens_per_word": 1.6666666666666667,
+      "chars_per_token": 3.075,
+      "bytes_per_token": 4.25
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 95,
+      "words": 24,
+      "tokens_per_word": 3.9583333333333335,
+      "chars_per_token": 1.2947368421052632,
+      "bytes_per_token": 1.7894736842105263
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 62,
+      "words": 24,
+      "tokens_per_word": 2.5833333333333335,
+      "chars_per_token": 1.9838709677419355,
+      "bytes_per_token": 2.7419354838709675
+    },
+    {
+      "input": "urdu_with_english",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 26,
+      "words": 24,
+      "tokens_per_word": 1.0833333333333333,
+      "chars_per_token": 4.730769230769231,
+      "bytes_per_token": 6.538461538461538
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 48,
+      "words": 18,
+      "tokens_per_word": 2.6666666666666665,
+      "chars_per_token": 2.0208333333333335,
+      "bytes_per_token": 2.0208333333333335
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 39,
+      "words": 18,
+      "tokens_per_word": 2.1666666666666665,
+      "chars_per_token": 2.4871794871794872,
+      "bytes_per_token": 2.4871794871794872
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 38,
+      "words": 18,
+      "tokens_per_word": 2.111111111111111,
+      "chars_per_token": 2.5526315789473686,
+      "bytes_per_token": 2.5526315789473686
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 34,
+      "words": 18,
+      "tokens_per_word": 1.8888888888888888,
+      "chars_per_token": 2.8529411764705883,
+      "bytes_per_token": 2.8529411764705883
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 48,
+      "words": 18,
+      "tokens_per_word": 2.6666666666666665,
+      "chars_per_token": 2.0208333333333335,
+      "bytes_per_token": 2.0208333333333335
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 39,
+      "words": 18,
+      "tokens_per_word": 2.1666666666666665,
+      "chars_per_token": 2.4871794871794872,
+      "bytes_per_token": 2.4871794871794872
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 38,
+      "words": 18,
+      "tokens_per_word": 2.111111111111111,
+      "chars_per_token": 2.5526315789473686,
+      "bytes_per_token": 2.5526315789473686
+    },
+    {
+      "input": "roman_urdu",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 34,
+      "words": 18,
+      "tokens_per_word": 1.8888888888888888,
+      "chars_per_token": 2.8529411764705883,
+      "bytes_per_token": 2.8529411764705883
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 69,
+      "words": 24,
+      "tokens_per_word": 2.875,
+      "chars_per_token": 1.7391304347826086,
+      "bytes_per_token": 2.6956521739130435
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 135,
+      "words": 24,
+      "tokens_per_word": 5.625,
+      "chars_per_token": 0.8888888888888888,
+      "bytes_per_token": 1.3777777777777778
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 109,
+      "words": 24,
+      "tokens_per_word": 4.541666666666667,
+      "chars_per_token": 1.1009174311926606,
+      "bytes_per_token": 1.7064220183486238
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 55,
+      "words": 24,
+      "tokens_per_word": 2.2916666666666665,
+      "chars_per_token": 2.1818181818181817,
+      "bytes_per_token": 3.381818181818182
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 60,
+      "words": 24,
+      "tokens_per_word": 2.5,
+      "chars_per_token": 2.0,
+      "bytes_per_token": 2.95
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 117,
+      "words": 24,
+      "tokens_per_word": 4.875,
+      "chars_per_token": 1.0256410256410255,
+      "bytes_per_token": 1.5128205128205128
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 95,
+      "words": 24,
+      "tokens_per_word": 3.9583333333333335,
+      "chars_per_token": 1.263157894736842,
+      "bytes_per_token": 1.8631578947368421
+    },
+    {
+      "input": "numbers_and_dates",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 52,
+      "words": 24,
+      "tokens_per_word": 2.1666666666666665,
+      "chars_per_token": 2.3076923076923075,
+      "bytes_per_token": 3.4038461538461537
+    },
+    {
+      "input": "diacritics",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 28,
+      "words": 14,
+      "tokens_per_word": 2.0,
+      "chars_per_token": 3.392857142857143,
+      "bytes_per_token": 6.321428571428571
+    },
+    {
+      "input": "diacritics",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 116,
+      "words": 14,
+      "tokens_per_word": 8.285714285714286,
+      "chars_per_token": 0.8189655172413793,
+      "bytes_per_token": 1.5258620689655173
+    },
+    {
+      "input": "diacritics",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 93,
+      "words": 14,
+      "tokens_per_word": 6.642857142857143,
+      "chars_per_token": 1.021505376344086,
+      "bytes_per_token": 1.903225806451613
+    },
+    {
+      "input": "diacritics",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 63,
+      "words": 14,
+      "tokens_per_word": 4.5,
+      "chars_per_token": 1.507936507936508,
+      "bytes_per_token": 2.8095238095238093
+    },
+    {
+      "input": "diacritics",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 28,
+      "words": 14,
+      "tokens_per_word": 2.0,
+      "chars_per_token": 3.392857142857143,
+      "bytes_per_token": 6.321428571428571
+    },
+    {
+      "input": "diacritics",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 116,
+      "words": 14,
+      "tokens_per_word": 8.285714285714286,
+      "chars_per_token": 0.8189655172413793,
+      "bytes_per_token": 1.5258620689655173
+    },
+    {
+      "input": "diacritics",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 93,
+      "words": 14,
+      "tokens_per_word": 6.642857142857143,
+      "chars_per_token": 1.021505376344086,
+      "bytes_per_token": 1.903225806451613
+    },
+    {
+      "input": "diacritics",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 63,
+      "words": 14,
+      "tokens_per_word": 4.5,
+      "chars_per_token": 1.507936507936508,
+      "bytes_per_token": 2.8095238095238093
+    },
+    {
+      "input": "personal_names",
+      "normalised": false,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 29,
+      "words": 23,
+      "tokens_per_word": 1.2608695652173914,
+      "chars_per_token": 4.793103448275862,
+      "bytes_per_token": 8.827586206896552
+    },
+    {
+      "input": "personal_names",
+      "normalised": false,
+      "tokenizer": "gpt2",
+      "tokens": 174,
+      "words": 23,
+      "tokens_per_word": 7.565217391304348,
+      "chars_per_token": 0.7988505747126436,
+      "bytes_per_token": 1.471264367816092
+    },
+    {
+      "input": "personal_names",
+      "normalised": false,
+      "tokenizer": "cl100k_base",
+      "tokens": 117,
+      "words": 23,
+      "tokens_per_word": 5.086956521739131,
+      "chars_per_token": 1.188034188034188,
+      "bytes_per_token": 2.1880341880341883
+    },
+    {
+      "input": "personal_names",
+      "normalised": false,
+      "tokenizer": "o200k_base",
+      "tokens": 54,
+      "words": 23,
+      "tokens_per_word": 2.347826086956522,
+      "chars_per_token": 2.574074074074074,
+      "bytes_per_token": 4.7407407407407405
+    },
+    {
+      "input": "personal_names",
+      "normalised": true,
+      "tokenizer": "ours (urdu-bpe-50k)",
+      "tokens": 29,
+      "words": 23,
+      "tokens_per_word": 1.2608695652173914,
+      "chars_per_token": 4.793103448275862,
+      "bytes_per_token": 8.827586206896552
+    },
+    {
+      "input": "personal_names",
+      "normalised": true,
+      "tokenizer": "gpt2",
+      "tokens": 174,
+      "words": 23,
+      "tokens_per_word": 7.565217391304348,
+      "chars_per_token": 0.7988505747126436,
+      "bytes_per_token": 1.471264367816092
+    },
+    {
+      "input": "personal_names",
+      "normalised": true,
+      "tokenizer": "cl100k_base",
+      "tokens": 117,
+      "words": 23,
+      "tokens_per_word": 5.086956521739131,
+      "chars_per_token": 1.188034188034188,
+      "bytes_per_token": 2.1880341880341883
+    },
+    {
+      "input": "personal_names",
+      "normalised": true,
+      "tokenizer": "o200k_base",
+      "tokens": 54,
+      "words": 23,
+      "tokens_per_word": 2.347826086956522,
+      "chars_per_token": 2.574074074074074,
+      "bytes_per_token": 4.7407407407407405
+    }
+  ],
+  "q3_ranked": [
+    {
+      "input": "hindi_devanagari",
+      "text": "भारत की राजधानी नई दिल्ली है।",
+      "tokens": [
+        "0xe0 a4",
+        "0xad",
+        "ा",
+        "र",
+        "त",
+        "0x20 e0 a4",
+        "0x95",
+        "ी",
+        "0x20 e0 a4",
+        "0xb0",
+        "ा",
+        "0xe0 a4",
+        "0x9c",
+        "0xe0 a4",
+        "0xa7",
+        "ा",
+        "0xe0 a4",
+        "0xa8",
+        "ी",
+        "0x20 e0 a4",
+        "0xa8",
+        "0xe0 a4",
+        "0x88",
+        "0x20 e0 a4",
+        "0xa6",
+        "ि",
+        "0xe0 a4",
+        "0xb2",
+        "्",
+        "0xe0 a4",
+        "0xb2",
+        "ी",
+        "0x20 e0 a4",
+        "0xb9",
+        "0xe0 a5",
+        "0x88",
+        "0xe0 a5",
+        "0xa4"
+      ],
+      "words": 6,
+      "tokens_per_word": 6.333333333333333,
+      "chars_per_token": 0.7631578947368421,
+      "bytes_per_token": 2.026315789473684
+    },
+    {
+      "input": "url_email",
+      "text": "مزید معلومات کے لیے https://www.example.com/urdu/news?id=12345 دیکھیں",
+      "tokens": [
+        "مزید",
+        "␣معلومات",
+        "␣کے",
+        "␣لیے",
+        "␣h",
+        "tt",
+        "ps",
+        ":",
+        "//",
+        "w",
+        "w",
+        "w",
+        ".",
+        "ex",
+        "amp",
+        "le",
+        ".",
+        "com",
+        "/",
+        "ur",
+        "du",
+        "/",
+        "n",
+        "ews",
+        "?",
+        "id",
+        "=",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "␣دیکھیں"
+      ],
+      "words": 6,
+      "tokens_per_word": 5.5,
+      "chars_per_token": 2.090909090909091,
+      "bytes_per_token": 2.757575757575758
+    },
+    {
+      "input": "arabic_codepoints",
+      "text": "كتاب اور كهانا يهاں ركها ہے",
+      "tokens": [
+        "0xd9",
+        "0x83",
+        "تاب",
+        "␣اور",
+        "0x20 d9",
+        "0x83",
+        "0xd9",
+        "0x87",
+        "انا",
+        "0x20 d9",
+        "0x8a",
+        "0xd9",
+        "0x87",
+        "اں",
+        "␣ر",
+        "0xd9",
+        "0x83",
+        "0xd9",
+        "0x87",
+        "ا",
+        "␣ہے"
+      ],
+      "words": 6,
+      "tokens_per_word": 3.5,
+      "chars_per_token": 1.2857142857142858,
+      "bytes_per_token": 2.3333333333333335
+    },
+    {
+      "input": "emoji_chat",
+      "text": "زبردست!!! 😂😂🔥🔥 بہت مزہ آیا 👍👍",
+      "tokens": [
+        "زبردست",
+        "!!!",
+        "0x20 f0 9f 98",
+        "0x82",
+        "0xf0 9f 98",
+        "0x82",
+        "0xf0 9f 94",
+        "0xa5",
+        "0xf0 9f 94",
+        "0xa5",
+        "␣بہت",
+        "␣مزہ",
+        "␣آیا",
+        "0x20 f0 9f",
+        "0x91",
+        "0x8d",
+        "0xf0 9f 91",
+        "0x8d"
+      ],
+      "words": 6,
+      "tokens_per_word": 3.0,
+      "chars_per_token": 1.6111111111111112,
+      "bytes_per_token": 3.4444444444444446
+    },
+    {
+      "input": "numbers_and_dates",
+      "text": "11 اکتوبر 2026 کو ڈالر کی قیمت 281.45 روپے رہی، جبکہ ۱۵ مارچ ۲۰۲۵ کو یہ ۲۷۹ روپے تھی۔ فون: 0300-1234567، وقت: 10:30 بجے۔",
+      "tokens": [
+        "1",
+        "1",
+        "␣اکتوبر",
+        "␣2",
+        "0",
+        "2",
+        "6",
+        "␣کو",
+        "␣ڈالر",
+        "␣کی",
+        "␣قیمت",
+        "␣2",
+        "8",
+        "1",
+        ".",
+        "4",
+        "5",
+        "␣روپے",
+        "␣رہی",
+        "،",
+        "␣جبکہ",
+        "0x20 db",
+        "0xb1",
+        "0xdb",
+        "0xb5",
+        "␣مارچ",
+        "0x20 db",
+        "0xb2",
+        "0xdb",
+        "0xb0",
+        "0xdb",
+        "0xb2",
+        "0xdb",
+        "0xb5",
+        "␣کو",
+        "␣یہ",
+        "0x20 db",
+        "0xb2",
+        "0xdb",
+        "0xb7",
+        "0xdb",
+        "0xb9",
+        "␣روپے",
+        "␣تھی",
+        "۔",
+        "␣فون",
+        ":",
+        "␣0",
+        "3",
+        "0",
+        "0",
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "،"
+      ],
+      "words": 24,
+      "tokens_per_word": 2.875,
+      "chars_per_token": 1.7391304347826086,
+      "bytes_per_token": 2.6956521739130435
+    },
+    {
+      "input": "english_code",
+      "text": "for i in range(10): print(f'value = {i * 2}')",
+      "tokens": [
+        "for",
+        "␣i",
+        "␣in",
+        "␣r",
+        "ange",
+        "(",
+        "1",
+        "0",
+        "):",
+        "␣p",
+        "rin",
+        "t",
+        "(",
+        "f",
+        "'",
+        "val",
+        "ue",
+        "␣=",
+        "␣{",
+        "i",
+        "␣*",
+        "␣2",
+        "}",
+        "'",
+        ")"
+      ],
+      "words": 9,
+      "tokens_per_word": 2.7777777777777777,
+      "chars_per_token": 1.8,
+      "bytes_per_token": 1.8
+    },
+    {
+      "input": "roman_urdu",
+      "text": "Aap kaise hain? Main theek hoon, shukriya. Kal hum Lahore ja rahe hain, aap bhi saath chalein ge?",
+      "tokens": [
+        "A",
+        "ap",
+        "␣k",
+        "a",
+        "ise",
+        "␣h",
+        "ain",
+        "?",
+        "␣Main",
+        "␣the",
+        "e",
+        "k",
+        "␣h",
+        "o",
+        "on",
+        ",",
+        "␣sh",
+        "uk",
+        "ri",
+        "ya",
+        ".",
+        "␣K",
+        "al",
+        "␣h",
+        "um",
+        "␣L",
+        "ah",
+        "ore",
+        "␣j",
+        "a",
+        "␣ra",
+        "he",
+        "␣h",
+        "ain",
+        ",",
+        "␣a",
+        "ap",
+        "␣b",
+        "hi",
+        "␣s",
+        "a",
+        "ath",
+        "␣ch",
+        "ale",
+        "in",
+        "␣g",
+        "e",
+        "?"
+      ],
+      "words": 18,
+      "tokens_per_word": 2.6666666666666665,
+      "chars_per_token": 2.0208333333333335,
+      "bytes_per_token": 2.0208333333333335
+    },
+    {
+      "input": "persian",
+      "text": "زبان فارسی یکی از زبان‌های هندواروپایی است.",
+      "tokens": [
+        "زبان",
+        "␣فارسی",
+        "␣یکی",
+        "␣از",
+        "␣زبان",
+        "‌",
+        "0xd9",
+        "0x87",
+        "ای",
+        "0x20 d9",
+        "0x87",
+        "ند",
+        "وار",
+        "وپ",
+        "ایی",
+        "␣است",
+        "."
+      ],
+      "words": 7,
+      "tokens_per_word": 2.4285714285714284,
+      "chars_per_token": 2.5294117647058822,
+      "bytes_per_token": 4.705882352941177
+    },
+    {
+      "input": "long_number",
+      "text": "پاکستان کی آبادی 241499431 افراد ہے اور شرح 2.55٪ ہے۔",
+      "tokens": [
+        "پاکستان",
+        "␣کی",
+        "␣آبادی",
+        "␣2",
+        "4",
+        "1",
+        "4",
+        "9",
+        "9",
+        "4",
+        "3",
+        "1",
+        "␣افراد",
+        "␣ہے",
+        "␣اور",
+        "␣شرح",
+        "␣2",
+        ".",
+        "5",
+        "5",
+        "0xd9",
+        "0xaa",
+        "␣ہے",
+        "۔"
+      ],
+      "words": 10,
+      "tokens_per_word": 2.4,
+      "chars_per_token": 2.2083333333333335,
+      "bytes_per_token": 3.5
+    },
+    {
+      "input": "diacritics",
+      "text": "اَللّٰہُ اَکْبَرُ۔ عِلْم حَاصِل کَرْنَا ہَر مُسْلِمَان پَر فَرْض ہَے۔ مُحَمَّد نے کِتَاب پَڑھی۔",
+      "tokens": [
+        "اَل",
+        "لّٰہُ",
+        "␣اَک",
+        "ْبَرُ",
+        "۔",
+        "␣عِلْم",
+        "␣حَ",
+        "اص",
+        "ِل",
+        "␣کَر",
+        "ْنَا",
+        "␣ہ",
+        "َر",
+        "␣مُسْلِم",
+        "َان",
+        "␣پَر",
+        "␣ف",
+        "َرْض",
+        "␣ہَ",
+        "ے",
+        "۔",
+        "␣مُحَمَّد",
+        "␣نے",
+        "␣کِت",
+        "َاب",
+        "␣پَ",
+        "ڑھی",
+        "۔"
+      ],
+      "words": 14,
+      "tokens_per_word": 2.0,
+      "chars_per_token": 3.392857142857143,
+      "bytes_per_token": 6.321428571428571
+    },
+    {
+      "input": "urdu_with_english",
+      "text": "کل میری team کی meeting تھی، manager نے project کی deadline extend کر دی لیکن client ابھی بھی feedback کا انتظار کر رہا ہے۔",
+      "tokens": [
+        "کل",
+        "␣میری",
+        "␣t",
+        "e",
+        "am",
+        "␣کی",
+        "␣me",
+        "et",
+        "ing",
+        "␣تھی",
+        "،",
+        "␣man",
+        "ag",
+        "er",
+        "␣نے",
+        "␣pro",
+        "ject",
+        "␣کی",
+        "␣de",
+        "ad",
+        "line",
+        "␣ex",
+        "t",
+        "end",
+        "␣کر",
+        "␣دی",
+        "␣لیکن",
+        "␣cl",
+        "ient",
+        "␣ابھی",
+        "␣بھی",
+        "␣fe",
+        "ed",
+        "back",
+        "␣کا",
+        "␣انتظار",
+        "␣کر",
+        "␣رہا",
+        "␣ہے",
+        "۔"
+      ],
+      "words": 24,
+      "tokens_per_word": 1.6666666666666667,
+      "chars_per_token": 3.075,
+      "bytes_per_token": 4.25
+    },
+    {
+      "input": "personal_names",
+      "text": "محمد علی جناح، علامہ محمد اقبال، فاطمہ جناح، بینظیر بھٹو، عبدالستار ایدھی، ملالہ یوسفزئی اور ارفع کریم رندھاوا پاکستان کی مشہور شخصیات ہیں۔",
+      "tokens": [
+        "محمد",
+        "␣علی",
+        "␣جناح",
+        "،",
+        "␣علامہ",
+        "␣محمد",
+        "␣اقبال",
+        "،",
+        "␣فاطمہ",
+        "␣جناح",
+        "،",
+        "␣بینظیر",
+        "␣بھٹو",
+        "،",
+        "␣عبدالستار",
+        "␣ایدھی",
+        "،",
+        "␣ملالہ",
+        "␣یوسفزئی",
+        "␣اور",
+        "␣ارفع",
+        "␣کریم",
+        "␣رندھاوا",
+        "␣پاکستان",
+        "␣کی",
+        "␣مشہور",
+        "␣شخصیات",
+        "␣ہیں",
+        "۔"
+      ],
+      "words": 23,
+      "tokens_per_word": 1.2608695652173914,
+      "chars_per_token": 4.793103448275862,
+      "bytes_per_token": 8.827586206896552
+    },
+    {
+      "input": "spaced_compound",
+      "text": "خوب صورت، ذمہ دار، دل چسپ اور کم زور",
+      "tokens": [
+        "خوب",
+        "␣صورت",
+        "،",
+        "␣ذمہ",
+        "␣دار",
+        "،",
+        "␣دل",
+        "␣چسپ",
+        "␣اور",
+        "␣کم",
+        "␣زور"
+      ],
+      "words": 9,
+      "tokens_per_word": 1.2222222222222223,
+      "chars_per_token": 3.272727272727273,
+      "bytes_per_token": 5.818181818181818
+    },
+    {
+      "input": "news",
+      "text": "اسلام آباد: وفاقی حکومت نے آئندہ مالی سال کے بجٹ میں تعلیم اور صحت کے شعبوں کے لیے فنڈز میں نمایاں اضافے کا اعلان کیا ہے۔ وزیر خزانہ کے مطابق ترقیاتی منصوبوں پر کام اگلے ماہ سے شروع ہو جائے گا۔",
+      "tokens": [
+        "اسلام",
+        "␣آباد",
+        ":",
+        "␣وفاقی",
+        "␣حکومت",
+        "␣نے",
+        "␣آئندہ",
+        "␣مالی",
+        "␣سال",
+        "␣کے",
+        "␣بجٹ",
+        "␣میں",
+        "␣تعلیم",
+        "␣اور",
+        "␣صحت",
+        "␣کے",
+        "␣شعبوں",
+        "␣کے",
+        "␣لیے",
+        "␣فنڈز",
+        "␣میں",
+        "␣نمایاں",
+        "␣اضافے",
+        "␣کا",
+        "␣اعلان",
+        "␣کیا",
+        "␣ہے",
+        "۔",
+        "␣وزیر",
+        "␣خزانہ",
+        "␣کے",
+        "␣مطابق",
+        "␣ترقیاتی",
+        "␣منصوبوں",
+        "␣پر",
+        "␣کام",
+        "␣اگلے",
+        "␣ماہ",
+        "␣سے",
+        "␣شروع",
+        "␣ہو",
+        "␣جائے",
+        "␣گا",
+        "۔"
+      ],
+      "words": 41,
+      "tokens_per_word": 1.0731707317073171,
+      "chars_per_token": 4.386363636363637,
+      "bytes_per_token": 7.840909090909091
+    },
+    {
+      "input": "poetry",
+      "text": "ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے",
+      "tokens": [
+        "ہزاروں",
+        "␣خواہشیں",
+        "␣ایسی",
+        "␣کہ",
+        "␣ہر",
+        "␣خواہش",
+        "␣پہ",
+        "␣دم",
+        "␣نکلے",
+        "\\n",
+        "بہت",
+        "␣نکلے",
+        "␣مرے",
+        "␣ارمان",
+        "␣لیکن",
+        "␣پھر",
+        "␣بھی",
+        "␣کم",
+        "␣نکلے"
+      ],
+      "words": 18,
+      "tokens_per_word": 1.0555555555555556,
+      "chars_per_token": 4.315789473684211,
+      "bytes_per_token": 7.7368421052631575
+    }
+  ],
+  "extras": {
+    "test_tokens": 2936730,
+    "vocab_used_on_test": 44434,
+    "vocab_unused_on_test": 5566,
+    "merged_tokens_seen_fewer_than_5_times": 23622,
+    "renyi_efficiency_alpha_2.5": 0.4433686630083719,
+    "pretokens_per_word": {
+      "gpt2_regex": 1.1320840897113076,
+      "our_regex": 1.1247034022369269
+    }
+  }
+}

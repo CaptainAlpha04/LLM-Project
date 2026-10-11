@@ -138,7 +138,9 @@ def build_html(res: dict, meta: dict, manifest: dict) -> str:
                f"({q1['invalid_utf8_share']:.2%} of merges) are such partial tokens. The first whole word is "
                f"{_tok(first_word.get('token', ''))} at merge {first_word.get('merge', '?')}.</p>")
     out.append("<p><b>20 longest tokens:</b> " + ", ".join(
-        f"{_tok(t['token'])} ({t['chars']})" for t in longest) + "</p>")
+        f"{_tok(t['token'])} ({t['chars']})" for t in longest) + ". The longest tokens are long Urdu compounds and "
+        "transliterated proper nouns, code-mixed English words, and runs of dots (table-of-contents leaders): "
+        "a visible fingerprint of the web-crawl share of the corpus.</p>")
 
     out.append("<h2>Q2. Comparison with existing tokenizers</h2><div class='cols'><div>")
     out.append(_table(["input (normalised)"] + [_esc(t) for t in toks], fert_rows, set(range(1, len(toks) + 1))))
