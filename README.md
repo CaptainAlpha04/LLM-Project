@@ -1,6 +1,6 @@
 # Urdu LLM from scratch: corpus, byte-level BPE, and GPT
 
-CS 417 *Large Language Models* (NUST SEECS, Spring 2026).
+CS 417 *Large Language Models* (NUST SEECS).
 
 * **Assignment 1** (this repo, done): a cleaned multi-GB Urdu corpus, a byte-level BPE tokenizer written from scratch (50,000 tokens), and an analysis of what it learned.
 * **Assignment 2** (next): a GPT-style model trained on that corpus and tokenizer.

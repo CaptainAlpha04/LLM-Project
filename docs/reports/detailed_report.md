@@ -8,7 +8,7 @@ Oct 11, 2026 · @Ali
 
 **Department of Computing**
 
-**CS 417: Large Language Models (2+1), Spring 2026**
+**CS 417: Large Language Models (2+1)**
 
 **Assignment 1: Build an Urdu BPE Tokenizer from Scratch**
 
@@ -19,7 +19,7 @@ CLO 3: Develop and apply LLM based solutions for practical NLP problems using su
 | Group member 1 | Muhammad Ali Imran | BSCS 13E, Group 2 | 455280 |
 | Group member 2 | Muhammad Waleed | BSCS 13C, Group 2 | 455706 |
 
-**Submitted to:** Naima Iltaf
+**Submitted to:** Dr. Naima Iltaf
 
 **Date of submission:** 11 October 2026
 

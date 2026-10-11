@@ -23,6 +23,8 @@ from pathlib import Path
 
 import markdown
 
+LOGO = Path("docs/reports/nust_logo.svg")
+
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -31,12 +33,12 @@ BROWSERS = [
 
 COVER = """
 <section class="cover">
+  <img class="logo" src="{logo}" alt="NUST logo">
   <div class="uni">NATIONAL UNIVERSITY OF SCIENCES AND TECHNOLOGY</div>
   <div>School of Electrical Engineering and Computer Science</div>
   <div>Department of Computing</div>
   <div class="gap"></div>
   <div>CS 417: Large Language Models (2+1)</div>
-  <div>Spring 2026</div>
   <div class="gap"></div>
   <div class="title">Assignment 1<br>Build an Urdu BPE Tokenizer from Scratch</div>
   <div class="gap"></div>
@@ -45,7 +47,7 @@ COVER = """
   <div>Muhammad Waleed (Qalam ID 455706), BSCS 13C, Group 2</div>
   <div class="gap-sm"></div>
   <div class="label">Submitted to</div>
-  <div>Naima Iltaf</div>
+  <div>Dr. Naima Iltaf</div>
   <div class="gap-sm"></div>
   <div>11 October 2026</div>
 </section>
@@ -55,7 +57,7 @@ CSS = """
 @page { size: A4; margin: 25mm 25mm 25mm 25mm;
         @bottom-center { content: counter(page); font: 11pt 'Times New Roman', Times, serif; } }
 @page :first { @bottom-center { content: none; } }
-body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.35; color: #000; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.28; color: #000; }
 h2 { font-size: 14pt; font-weight: bold; margin: 20px 0 6px; }
 h3 { font-size: 12pt; font-weight: bold; font-style: italic; margin: 14px 0 4px; }
 p { margin: 0 0 8px; text-align: justify; }
@@ -75,6 +77,7 @@ a { color: #000; }
 .ur { font-family: 'Times New Roman', Times, serif; direction: rtl; unicode-bidi: isolate; }
 .cover { height: 245mm; display: flex; flex-direction: column; align-items: center; justify-content: center;
          text-align: center; page-break-after: always; font-size: 13pt; line-height: 1.5; }
+.cover .logo { width: 38mm; margin-bottom: 18px; }
 .cover .uni { font-size: 15pt; font-weight: bold; }
 .cover .title { font-size: 18pt; font-weight: bold; line-height: 1.4; }
 .cover .label { font-weight: bold; }
@@ -87,6 +90,8 @@ _URDU_RUN = re.compile(f"{_ARABIC}+(?:[ ]+{_ARABIC}+)*")
 
 
 def build_html(md_text: str, chart_png: Path) -> str:
+    # The NUST crest (from Wikipedia, NUST_Vector.svg) is embedded as a data URI.
+    logo_uri = "data:image/svg+xml;base64," + base64.b64encode(LOGO.read_bytes()).decode()
     md_text = md_text.replace("\ufffd", "\u00b7")
     # The cover page replaces the doc title, byline and title block.
     md_text = md_text[md_text.index("## 1. Summary"):]
@@ -107,13 +112,13 @@ def build_html(md_text: str, chart_png: Path) -> str:
                    for part in parts)
     return (
         "<!doctype html><html><head><meta charset='utf-8'>"
-        f"<style>{CSS}</style></head><body>{COVER}{body}</body></html>"
+        f"<style>{CSS}</style></head><body>{COVER.replace('{logo}', logo_uri)}{body}</body></html>"
     )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--md", type=Path, default=Path("docs/reports/detailed_report.md"))
+    ap.add_argument("--md", type=Path, default=Path("docs/reports/detailed_report_short.md"))
     ap.add_argument("--chart", type=Path, default=Path("docs/reports/fertility_chart.png"))
     ap.add_argument("--out", type=Path, default=Path("submission/CS417_A1_Group2_Detailed_Report.pdf"))
     args = ap.parse_args()
