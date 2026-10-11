@@ -91,6 +91,13 @@ SITES: dict[str, Site] = {
         Site("dailypakistan", "https://dailypakistan.com.pk", "https://dailypakistan.com.pk/sitemap.xml",
              article_re=r"^https://dailypakistan\.com\.pk/\d{2}-[A-Za-z]{3}-\d{4}/\d+",
              child_re=r"sitemap_\d{4}-\d{2}-\d{2}\.xml", target_mb=20),
+        Site("nawaiwaqt", "https://www.nawaiwaqt.com.pk", "https://www.nawaiwaqt.com.pk/sitemap.xml",
+             article_re=r"^https://www\.nawaiwaqt\.com\.pk/\d{2}-[A-Za-z]{3}-\d{4}/\d+",
+             child_re=r"sitemap_\d{4}-\d{2}-\d{2}\.xml", target_mb=20),
+        # Blogs / opinion (robots.txt asks for a 20 s crawl delay, which we honour).
+        Site("humsub", "https://www.humsub.com.pk", "https://www.humsub.com.pk/sitemap_index.xml",
+             article_re=r"^https://www\.humsub\.com\.pk/\d+/[^/]+/?$", child_re=r"post-sitemap\d*\.xml",
+             target_mb=10),
     ]
 }
 
