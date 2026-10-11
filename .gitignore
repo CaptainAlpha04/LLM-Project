@@ -30,3 +30,6 @@ Thumbs.db
 
 # Tokenizer training cache (large, regenerable)
 *.counts.pkl
+
+# Packaged submission archives
+submission/
