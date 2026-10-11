@@ -163,26 +163,35 @@ class SiteCrawler:
         root = base.removeprefix("www.")
         return parsed.scheme in ("http", "https") and (host == base or host == root or host.endswith("." + root))
 
-    def _get(self, url: str) -> requests.Response | None:
-        if not self._same_site(url):
-            self._record(url, status=None, robots="skipped", error="off_site")
-            return None
-        if not self.robots.can_fetch(USER_AGENT, url):
-            self._record(url, status=None, robots="disallowed")
-            return None
-        self.polite.wait()
-        try:
-            resp = self.session.get(url, timeout=30, stream=True)
-            body = resp.raw.read(MAX_RESPONSE_BYTES + 1, decode_content=True)
-            resp.close()
-        except (requests.RequestException, OSError) as exc:
-            self._record(url, status=None, robots="allowed", error=type(exc).__name__)
-            return None
-        if len(body) > MAX_RESPONSE_BYTES:
-            self._record(url, status=resp.status_code, robots="allowed", error="too_large")
-            return None
-        resp._content = body  # make .content / .text work on the capped body
-        return resp
+    def _get(self, url: str, max_redirects: int = 5) -> requests.Response | None:
+        """Fetch ``url`` politely. Redirects are followed by hand so that every
+        hop is re-checked against the same-site rule and robots.txt."""
+        for _ in range(max_redirects + 1):
+            if not self._same_site(url):
+                self._record(url, status=None, robots="skipped", error="off_site")
+                return None
+            if not self.robots.can_fetch(USER_AGENT, url):
+                self._record(url, status=None, robots="disallowed")
+                return None
+            self.polite.wait()
+            try:
+                resp = self.session.get(url, timeout=30, stream=True, allow_redirects=False)
+                if resp.is_redirect and resp.headers.get("location"):
+                    url = requests.compat.urljoin(url, resp.headers["location"])
+                    resp.close()
+                    continue
+                body = resp.raw.read(MAX_RESPONSE_BYTES + 1, decode_content=True)
+                resp.close()
+            except (requests.RequestException, OSError) as exc:
+                self._record(url, status=None, robots="allowed", error=type(exc).__name__)
+                return None
+            if len(body) > MAX_RESPONSE_BYTES:
+                self._record(url, status=resp.status_code, robots="allowed", error="too_large")
+                return None
+            resp._content = body  # make .content / .text work on the capped body
+            return resp
+        self._record(url, status=None, robots="allowed", error="too_many_redirects")
+        return None
 
     def _record(self, url: str, status: int | None, robots: str, **extra) -> None:
         rec = {"url": url, "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
