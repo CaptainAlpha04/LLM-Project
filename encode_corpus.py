@@ -13,9 +13,17 @@ Example::
 
 from __future__ import annotations
 
+import os
+
+# numpy's OpenBLAS reserves buffers for every CPU thread in *each* process
+# (~770 MB of committed memory per worker on a 32-thread machine). Our worker
+# processes never do linear algebra, so pin BLAS to one thread before numpy is
+# imported: this drops each worker to ~30 MB and lets 28+ workers run at once.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import json
-import os
 import sys
 import time
 from multiprocessing import Pool
