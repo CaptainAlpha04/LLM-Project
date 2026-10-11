@@ -37,6 +37,8 @@ import sys
 import threading
 import time
 import urllib.robotparser
+import zlib
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,6 +51,9 @@ from collection.common import ShardWriter
 
 USER_AGENT = "Mozilla/5.0 (compatible; CS417-UrduCorpusBot/1.0; NUST student coursework, non-commercial)"
 RAW_DIR = Path("data/raw/scrape")
+#: Hard caps so a hostile or broken server cannot exhaust memory.
+MAX_RESPONSE_BYTES = 20 << 20      # one HTTP response body
+MAX_SITEMAP_BYTES = 100 << 20      # one decompressed sitemap
 
 
 @dataclass(frozen=True)
@@ -150,16 +155,34 @@ class SiteCrawler:
         self._pages = gzip.open(self.dir / f"pages-{n_existing:04d}.jsonl.gz", "at", encoding="utf-8")
 
     # ---------------------------------------------------------------- #
+    def _same_site(self, url: str) -> bool:
+        """Only follow URLs on the site's own host (sitemaps can list any URL)."""
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+        base = (urlparse(self.site.base).hostname or "").lower()
+        root = base.removeprefix("www.")
+        return parsed.scheme in ("http", "https") and (host == base or host == root or host.endswith("." + root))
+
     def _get(self, url: str) -> requests.Response | None:
+        if not self._same_site(url):
+            self._record(url, status=None, robots="skipped", error="off_site")
+            return None
         if not self.robots.can_fetch(USER_AGENT, url):
             self._record(url, status=None, robots="disallowed")
             return None
         self.polite.wait()
         try:
-            return self.session.get(url, timeout=30)
-        except requests.RequestException as exc:
+            resp = self.session.get(url, timeout=30, stream=True)
+            body = resp.raw.read(MAX_RESPONSE_BYTES + 1, decode_content=True)
+            resp.close()
+        except (requests.RequestException, OSError) as exc:
             self._record(url, status=None, robots="allowed", error=type(exc).__name__)
             return None
+        if len(body) > MAX_RESPONSE_BYTES:
+            self._record(url, status=resp.status_code, robots="allowed", error="too_large")
+            return None
+        resp._content = body  # make .content / .text work on the capped body
+        return resp
 
     def _record(self, url: str, status: int | None, robots: str, **extra) -> None:
         rec = {"url": url, "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -175,10 +198,14 @@ class SiteCrawler:
         if resp is None or resp.status_code != 200:
             return [], []
         data = resp.content
-        if url.endswith(".gz") or data[:2] == b"\x1f\x8b":
-            try:
-                data = gzip.decompress(data)
-            except OSError:
+        if url.endswith(".gz") or data[:2] == bytes([0x1F, 0x8B]):
+            try:  # bounded decompression: refuse gzip bombs
+                d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                out = d.decompress(data, MAX_SITEMAP_BYTES)
+                if d.unconsumed_tail:
+                    return [], []
+                data = out
+            except zlib.error:
                 pass
         try:
             root = ET.parse(io.BytesIO(data)).getroot()

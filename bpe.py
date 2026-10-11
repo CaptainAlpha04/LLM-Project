@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import heapq
 import json
+from array import array
 import time
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
@@ -246,6 +247,7 @@ class BPETokenizer:
         vocab_size: int,
         verbose: bool = False,
         log_every: int = 1000,
+        consume: bool = False,
     ) -> dict[str, float]:
         """Fast BPE training from a ``pre-token -> frequency`` table.
 
@@ -255,14 +257,21 @@ class BPETokenizer:
         * ``freqs[i]``       how often that word occurs in the corpus;
         * ``pair_counts[p]`` frequency-weighted count of adjacent pair ``p``;
         * ``where[p]``       ids of words that contain (or once contained)
-                             ``p``. Entries are never removed eagerly; a word
-                             that no longer contains ``p`` is skipped;
+                             ``p``, as a compact ``array('i')`` (4 bytes per
+                             entry instead of ~40 for a ``set``). Entries are
+                             never removed eagerly; a word that no longer
+                             contains ``p`` (stale or duplicate entry) is
+                             simply skipped, so correctness never depends on
+                             the index being exact;
         * ``heap``           ``(-count, _Desc(pair bytes), pair)`` entries.
                              An entry may be stale. Counts only *decrease* for
                              pairs that do not involve the new token, so a
                              stale entry always over-estimates; when it is
                              popped we re-push it with its true count. Pairs
                              that involve the new token are pushed fresh.
+
+        With ``consume=True`` the ``word_counts`` mapping is cleared once it
+        has been converted, freeing its memory before merging starts.
 
         Returns a dict of timing statistics.
         """
@@ -277,14 +286,18 @@ class BPETokenizer:
             if len(raw) >= 2 and freq > 0:  # single bytes have no pairs
                 words.append(list(raw))
                 freqs.append(freq)
+        if consume and hasattr(word_counts, "clear"):
+            word_counts.clear()  # type: ignore[union-attr]
 
         pair_counts: defaultdict[tuple[int, int], int] = defaultdict(int)
-        where: defaultdict[tuple[int, int], set[int]] = defaultdict(set)
+        where: defaultdict[tuple[int, int], array] = defaultdict(lambda: array("i"))
         for i, ids in enumerate(words):
             f = freqs[i]
-            for pair in zip(ids, ids[1:]):
+            pairs = list(zip(ids, ids[1:]))
+            for pair in pairs:
                 pair_counts[pair] += f
-                where[pair].add(i)
+            for pair in set(pairs):
+                where[pair].append(i)
 
         vocab = {i: bytes([i]) for i in range(NUM_BYTES)}
         vocab[EOT_ID] = EOT.encode("utf-8")
@@ -331,13 +344,16 @@ class BPETokenizer:
                 f = freqs[i]
                 for pair in zip(ids, ids[1:]):
                     pair_counts[pair] -= f
+                fresh: set[tuple[int, int]] = set()
                 for pair in zip(new_ids, new_ids[1:]):
                     pair_counts[pair] += f
                     # Only pairs containing the new token can be new to this
                     # word; every other pair was already indexed for it.
                     if pair[0] == new_id or pair[1] == new_id:
-                        where[pair].add(i)
-                        touched_pairs.add(pair)
+                        fresh.add(pair)
+                for pair in fresh:
+                    where[pair].append(i)
+                touched_pairs |= fresh
                 words[i] = new_ids
 
             pair_counts.pop(best, None)

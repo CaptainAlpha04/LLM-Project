@@ -152,15 +152,17 @@ def main() -> None:
     t_count = time.perf_counter() - t0
     print(f"{len(counts):,} distinct pre-tokens, {sum(counts.values()):,} total ({t_count:,.0f}s)")
 
+    n_distinct, n_total = len(counts), sum(counts.values())
     tok = BPETokenizer()
-    stats = tok.train_from_counts(counts, args.vocab_size, verbose=True)
+    # consume=True frees the (multi-GB) count table once it is converted.
+    stats = tok.train_from_counts(counts, args.vocab_size, verbose=True, consume=True)
     wall = time.perf_counter() - t0
 
     meta = {
         "train_file": str(args.train),
         "train_bytes": args.train.stat().st_size,
-        "distinct_pretokens": len(counts),
-        "total_pretokens": sum(counts.values()),
+        "distinct_pretokens": n_distinct,
+        "total_pretokens": n_total,
         "seconds_counting": round(t_count, 1),
         "seconds_merging": round(stats["total_seconds"], 1),
         "seconds_total": round(wall, 1),
