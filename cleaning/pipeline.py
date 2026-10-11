@@ -53,7 +53,7 @@ from tqdm import tqdm
 from bpe import EOT
 from cleaning import filters
 from cleaning.minhash import BANDS, band_hashes
-from cleaning.sources import BY_NAME, SOURCES, priority
+from cleaning.sources import ACTIVE, BY_NAME, priority
 from normalize import normalize
 
 INTERIM = Path("data/interim")
@@ -322,7 +322,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=["linecount", "filter", "dedup", "split", "all"])
-    ap.add_argument("--sources", nargs="+", default=[s.name for s in SOURCES if _shards(s.name)])
+    ap.add_argument("--sources", nargs="+", default=[s.name for s in ACTIVE if _shards(s.name)])
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--boilerplate-min-docs", type=int, default=10)
     ap.add_argument("--seed", type=int, default=1337)

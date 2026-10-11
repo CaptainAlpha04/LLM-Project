@@ -25,6 +25,8 @@ class Source:
     prepend_title: bool = False
     #: Filter profile from :data:`cleaning.filters.PROFILES`.
     profile: str = "curated"
+    #: Non-empty = evaluated but excluded from the corpus, with the reason.
+    excluded: str = ""
 
 
 SOURCES: list[Source] = [
@@ -72,12 +74,18 @@ SOURCES: list[Source] = [
         "https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu (urd_Arab)",
         "ODC-By 1.0; Common Crawl terms of use.",
         profile="web",
+        excluded="Evaluated and excluded: Urdu PDFs are 79-89% VLM-OCR (rolmOCR) output with fluent-looking "
+                 "hallucinated text, and the docling share has broken RTL text layers (reversed word "
+                 "order, split letters). Noisy text hurts small LMs (SmolLM2).",
     ),
     Source(
         "finepdfs", "books/government/legal (PDF)",
         "https://huggingface.co/datasets/HuggingFaceFW/finepdfs (urd_Arab)",
         "ODC-By 1.0; Common Crawl terms of use.",
         profile="web",
+        excluded="Evaluated and excluded: Urdu PDFs are 79-89% VLM-OCR (rolmOCR) output with fluent-looking "
+                 "hallucinated text, and the docling share has broken RTL text layers (reversed word "
+                 "order, split letters). Noisy text hurts small LMs (SmolLM2).",
     ),
     # --- web crawls (lowest priority) ---------------------------------------
     Source(
@@ -101,6 +109,7 @@ SOURCES: list[Source] = [
 ]
 
 BY_NAME: dict[str, Source] = {s.name: s for s in SOURCES}
+ACTIVE: list[Source] = [s for s in SOURCES if not s.excluded]
 
 
 def priority(name: str) -> int:
