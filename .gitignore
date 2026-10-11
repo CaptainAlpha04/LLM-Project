@@ -1,0 +1,29 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Data (never commit corpus text: the course forbids redistribution) ---
+data/
+*.bin
+*.txt.gz
+*.parquet
+*.jsonl
+*.jsonl.gz
+
+# --- Model checkpoints / logs ---
+checkpoints/
+runs/
+wandb/
+*.pt
+*.safetensors
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

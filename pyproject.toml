@@ -1,0 +1,27 @@
+[project]
+name = "urdu-llm"
+version = "0.1.0"
+description = "Urdu corpus, byte-level BPE tokenizer from scratch, and a small GPT trained on it (CS 417, NUST)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Allowed in the tokenizer / normaliser implementation.
+    "regex",
+    "numpy",
+    "tqdm",
+    # Collection tools.
+    "requests",
+    "beautifulsoup4",
+    "lxml",
+    "datasets",
+    "huggingface_hub",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+# Used ONLY in analysis/ for comparison (allowed by the brief for Part C).
+analysis = ["tiktoken", "tokenizers", "matplotlib"]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
