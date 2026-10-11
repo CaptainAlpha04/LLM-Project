@@ -25,7 +25,8 @@ Pipeline (applied in this order by :func:`normalize`):
 3. NFC               Canonical composition, e.g. ہ + hamza-above -> ۂ, and
                      canonical re-ordering of stacked diacritics.
 4. Hamza fix-up      ی + U+0654 -> ئ (the precomposed letter Urdu uses).
-5. ZWNJ clean-up     Drop ZWNJ where it is a visual no-op (see below).
+5. ZWJ/ZWNJ         Drop ZWJ next to Arabic script (kept in emoji); drop
+                     ZWNJ where it is a visual no-op (see below).
 6. Whitespace        Collapse runs of spaces, strip lines, drop blank lines.
 
 ZWNJ decision (U+200C)
@@ -78,8 +79,8 @@ _LETTER_MAP: dict[str, str] = {
 # ---------------------------------------------------------------------------
 _DIGIT_MAP: dict[str, str] = {}
 for _i in range(10):
-    _DIGIT_MAP[chr(0x0660 + _i)] = str(_i)  # Arabic-Indic digits ٠-٩
-    _DIGIT_MAP[chr(0x06F0 + _i)] = str(_i)  # Extended Arabic-Indic (Urdu) ۰-۹
+    _DIGIT_MAP[chr(0x0660 + _i)] = str(_i)  # Arabic-Indic digits \u0660-\u0669
+    _DIGIT_MAP[chr(0x06F0 + _i)] = str(_i)  # Extended Arabic-Indic (Urdu) \u06f0-\u06f9
 _DIGIT_MAP["٫"] = "."  # ٫ Arabic decimal separator
 _DIGIT_MAP["٬"] = ","  # ٬ Arabic thousands separator
 _DIGIT_MAP["٪"] = "%"  # ٪ Arabic percent sign
@@ -89,15 +90,14 @@ _DIGIT_MAP["٪"] = "%"  # ٪ Arabic percent sign
 # ---------------------------------------------------------------------------
 _DELETE: list[str] = [
     "ـ",  # ـ tatweel (kashida): purely typographic stretching
-    "­",  # soft hyphen
-    "؜",  # Arabic letter mark (bidi)
-    "​",  # zero-width space
-    "‍",  # zero-width joiner (ZWNJ is handled separately)
-    "‎", "‏",  # LRM / RLM
-    "‪", "‫", "‬", "‭", "‮",  # bidi embeddings/overrides
-    "⁠",  # word joiner
-    "⁦", "⁧", "⁨", "⁩",  # bidi isolates
-    "﻿",  # byte-order mark / zero-width no-break space
+    "\u00ad",  # soft hyphen
+    "\u061c",  # Arabic letter mark (bidi)
+    "\u200b",  # zero-width space
+    "\u200e", "\u200f",  # LRM / RLM
+    "\u202a", "\u202b", "\u202c", "\u202d", "\u202e",  # bidi embeddings/overrides
+    "\u2060",  # word joiner
+    "\u2066", "\u2067", "\u2068", "\u2069",  # bidi isolates
+    "\ufeff",  # byte-order mark / zero-width no-break space
 ]
 
 # ---------------------------------------------------------------------------
@@ -105,12 +105,12 @@ _DELETE: list[str] = [
 # ---------------------------------------------------------------------------
 _SPACES: list[str] = [
     "\t", "\v", "\f",
-    " ",  # no-break space (very common in scraped HTML: &nbsp;)
-    " ",
+    "\u00a0",  # no-break space (very common in scraped HTML: &nbsp;)
+    "\u1680",
     *[chr(c) for c in range(0x2000, 0x200B)],  # en/em/thin/hair spaces, ...
-    " ",  # narrow no-break space
-    " ",  # medium mathematical space
-    "　",  # ideographic space
+    "\u202f",  # narrow no-break space
+    "\u205f",  # medium mathematical space
+    "\u3000",  # ideographic space
 ]
 
 
@@ -129,6 +129,11 @@ def _build_table() -> dict[int, str | None]:
             if unicodedata.category(ch) == "Cn":  # unassigned code point
                 continue
             expanded = unicodedata.normalize("NFKC", ch)
+            # Isolated harakat (U+FE70-FE7F) and shadda ligatures
+            # (U+FC5E-FC63) decompose to " " + mark; the space is an artefact
+            # of the isolated glyph, not text, so drop it.
+            if expanded[:1] == " " and len(expanded) > 1:
+                expanded = expanded.lstrip(" ")
             if expanded != ch:
                 table[cp] = "".join(follow_up.get(c, c) for c in expanded)
 
@@ -152,18 +157,24 @@ NORMALIZATION_TABLE: dict[int, str | None] = _build_table()
 # ---------------------------------------------------------------------------
 # Regexes for steps 1, 4, 5, 6 (compiled once at import time).
 # ---------------------------------------------------------------------------
-_NEWLINES = regex.compile(r"\r\n?|[\u0085]")
+_NEWLINES = regex.compile(r"\r\n?|[\u2028\u2029\u0085]")
 
-_ZWNJ = "‌"
+_ZWNJ = "\u200c"
 # Letters that only join to the *previous* letter. A ZWNJ after one of these
 # can never change rendering, so it is redundant.
 _RIGHT_JOINING = "آأإاٱدڈذرڑزژوؤۓےۃءة"
-_ZWNJ_RUN = regex.compile(r"‌{2,}")
+_ZWNJ_RUN = regex.compile(r"\u200c{2,}")
 _ZWNJ_REDUNDANT = regex.compile(
-    rf"(?<=[{_RIGHT_JOINING}]\p{{M}}*)‌"  # after a non-forward-joining letter
-    r"|(?<![\p{L}\p{M}])‌"                 # not preceded by a letter/mark
-    r"|‌(?![\p{L}\p{M}])"                  # not followed by a letter/mark
+    rf"(?<=[{_RIGHT_JOINING}]\p{{M}}*)\u200c"  # after a non-forward-joining letter
+    r"|(?<![\p{L}\p{M}])\u200c"                 # not preceded by a letter/mark
+    r"|\u200c(?![\p{L}\p{M}])"                  # not followed by a letter/mark
 )
+
+# ZWJ is meaningless between Arabic-script letters (they join anyway) but is
+# essential inside emoji sequences such as 👩\u200d👩\u200d👧, so only remove it next to
+# Arabic script.
+_ARABIC_CHAR = r"[\u0600-\u06ff\u0750-\u077f]"
+_ZWJ_ARABIC = regex.compile(rf"(?<={_ARABIC_CHAR})\u200d|\u200d(?={_ARABIC_CHAR})")
 
 _MULTI_SPACE = regex.compile(r" {2,}")
 _SPACE_AROUND_NL = regex.compile(r" *\n *")
@@ -194,9 +205,12 @@ def normalize(text: str) -> str:
 
     # 4. Yeh + hamza-above has no precomposed form after we mapped Arabic yeh
     #    to Urdu yeh, so rebuild the standard Urdu letter ئ (U+0626).
-    text = text.replace("یٔ", "ئ")
+    text = text.replace("ی\u0654", "ئ")
 
-    # 5. ZWNJ: keep only where it actually prevents a join.
+    # 5. ZWJ next to Arabic script is a no-op; ZWNJ is kept only where it
+    #    actually prevents a join.
+    if "\u200d" in text:
+        text = _ZWJ_ARABIC.sub("", text)
     if _ZWNJ in text:
         text = _ZWNJ_RUN.sub(_ZWNJ, text)
         text = _ZWNJ_REDUNDANT.sub("", text)

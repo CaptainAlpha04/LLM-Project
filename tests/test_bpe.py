@@ -8,7 +8,7 @@ from bpe import EOT, EOT_ID, GPT2_PATTERN, BPETokenizer
 
 URDU_SAMPLE = (
     "پاکستان ایک خوبصورت ملک ہے۔ اس کے شمال میں بلند پہاڑ ہیں اور جنوب میں سمندر۔\n"
-    "اُردُو پاکستان کی قومی زبان ہے، اور یہ دنیا بھر میں بولی جاتی ہے۔\n"
+    "ا\u064fرد\u064fو پاکستان کی قومی زبان ہے، اور یہ دنیا بھر میں بولی جاتی ہے۔\n"
     "آج 11 اکتوبر 2026 کو لاہور میں بارش ہوئی۔ The match was great!\n"
     "کیا آپ نے کتاب پڑھی؟ ہاں، میں نے پڑھ لی ہے۔\n"
 ) * 3
@@ -80,14 +80,14 @@ def test_sanity_classic_example():
 # Pre-tokenisation
 # --------------------------------------------------------------------------- #
 def test_diacritics_do_not_split_words():
-    word = "اُردُو"
+    word = "ا\u064fرد\u064fو"
     assert BPETokenizer().pretokenize(word) == [word]
     # ... whereas GPT-2's pattern cuts it into pieces (the brief's example).
     assert len(BPETokenizer(GPT2_PATTERN).pretokenize(word)) > 1
 
 
 def test_zwnj_does_not_split_words():
-    word = "گ‌ہ"
+    word = "گ\u200cہ"
     assert BPETokenizer().pretokenize(word) == [word]
 
 
@@ -95,8 +95,8 @@ def test_leading_space_belongs_to_next_word():
     assert BPETokenizer().pretokenize("میں نے") == ["میں", " نے"]
 
 
-def test_numbers_grouped_by_three():
-    assert BPETokenizer().pretokenize("2026") == ["202", "6"]
+def test_numbers_split_into_digits():
+    assert BPETokenizer().pretokenize("سال 2026") == ["سال", " 2", "0", "2", "6"]
 
 
 # --------------------------------------------------------------------------- #
@@ -109,11 +109,11 @@ def test_numbers_grouped_by_three():
         " ",
         "\n\n\n",
         "Hello, world! It's 3:45pm.",
-        "🇵🇰🙂👩‍👩‍👧 emoji ZWJ sequences",
-        "اُردُو  \t  mixed\r\nلائنیں",
-        "‌‍﻿ـ invisible",
+        "🇵🇰🙂👩\u200d👩\u200d👧 emoji ZWJ sequences",
+        "ا\u064fرد\u064fو  \t  mixed\r\nلائنیں",
+        "\u200c\u200d\ufeffـ invisible",
         "\x00\x01 control chars �",
-        "ﷺ ﻻ presentation forms",
+        "\ufdfa \ufefb presentation forms",
         f"one{EOT}two{EOT}",
         "<|endoftext",
     ],
@@ -143,7 +143,7 @@ def _synthetic_corpus(seed: int, n_words: int) -> str:
     """Zipf-distributed pseudo-Urdu text: many ties and many distinct words,
     which exercises the heap's tie-breaking and lazy-deletion paths."""
     rng = random.Random(seed)
-    letters = "ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہھءیے" + "َُِ"
+    letters = "ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنوہھءیے" + "\u064e\u064f\u0650"
     lexicon = ["".join(rng.choices(letters, k=rng.randint(1, 8))) for _ in range(800)]
     weights = [1 / (r + 1) for r in range(len(lexicon))]
     words = rng.choices(lexicon, weights=weights, k=n_words)

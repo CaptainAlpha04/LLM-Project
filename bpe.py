@@ -74,14 +74,15 @@ URDU_PATTERN = "|".join(
         # A word: an optional leading space, then a letter or combining mark,
         # then any run of letters, combining marks (\p{M}: zabar, zer, pesh,
         # shadda, hamza-above, ...) and ZWNJ (U+200C). GPT-2 uses \p{L}+ and
-        # so cuts اُردُو at every diacritic; including \p{M} and ZWNJ keeps
+        # so cuts ا\u064fرد\u064fو at every diacritic; including \p{M} and ZWNJ keeps
         # Urdu words whole. The word may start with a mark so that a stray
         # diacritic still attaches to its word rather than to punctuation.
-        r" ?[\p{L}\p{M}][\p{L}\p{M}‌]*",
-        # Numbers in groups of at most three digits (as in Llama 3 / o200k).
-        # This keeps the number vocabulary small and regular instead of
-        # memorising thousands of arbitrary digit strings such as "2019".
-        r" ?\p{N}{1,3}",
+        r" ?[\p{L}\p{M}][\p{L}\p{M}\u200c]*",
+        # Numbers are split into single digits. For sub-billion-parameter
+        # models trained from scratch, one-digit tokens give the best number
+        # understanding (Yang et al., "Number Cookbook", ICLR 2025), and it
+        # stops the vocabulary from memorising arbitrary strings like "2019".
+        r" ?\p{N}",
         # A run of punctuation/symbols (، ۔ ؟ " ( ...) with an optional
         # leading space, plus any newlines that directly follow it, so
         # "۔\n" (sentence end + line break) can become one token.
