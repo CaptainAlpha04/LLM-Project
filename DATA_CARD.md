@@ -29,6 +29,8 @@
 
 **Excluded after review:** FinePDFs / FinePDFs-Edu (79-89% VLM-OCR hallucinations, broken RTL text layers), Urdu-News-1M (punctuation stripped), BBC Urdu / XL-Sum and Rekhta (terms forbid it), Glot500 / MaLA (sentence-level MT noise). Nothing is redistributed; `data/` stays private.
 
+**Large files** (train/val/test text, train.bin, val.bin, raw crawl HTML, SHA-256 sums): [shared drive folder](https://drive.google.com/drive/folders/1OILdOvAOzwMP5oOT8TVbpmCCFXzPRS_6?usp=drive_link).
+
 ## Corpus totals
 
 | Split | MB | Documents | Words |

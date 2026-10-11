@@ -129,6 +129,8 @@ def build(counts_path: Path | None) -> str:
              "layers), Urdu-News-1M (punctuation stripped), BBC Urdu / XL-Sum and Rekhta (terms forbid it), "
              "Glot500 / MaLA (sentence-level MT noise). Nothing is redistributed; `data/` stays private.\n\n")
 
+    o.append("**Large files** (train/val/test text, train.bin, val.bin, raw crawl HTML, SHA-256 sums): "
+             "[shared drive folder](https://drive.google.com/drive/folders/1OILdOvAOzwMP5oOT8TVbpmCCFXzPRS_6?usp=drive_link).\n\n")
     o.append("## Corpus totals\n\n| Split | MB | Documents | Words |\n|---|---:|---:|---:|\n")
     for sp in ("train", "val", "test"):
         t = totals.get(sp, {})

@@ -98,6 +98,10 @@ python -m cleaning.report --counts artifacts/urdu_bpe_50k.counts.pkl --out DATA_
 | Lossless | `decode(encode(s)) == s` for every string (tested on random Unicode) |
 | Trainer | frequency-weighted distinct words, `pair → words` index, lazy max-heap |
 
+## Large files
+
+`train.txt`, `val.txt`, `test.txt`, `train.bin` and `val.bin` (13.2 GB zipped, with SHA-256 checksums) are in the course [shared drive folder](https://drive.google.com/drive/folders/1OILdOvAOzwMP5oOT8TVbpmCCFXzPRS_6?usp=drive_link).
+
 ## Data and licences
 
 See `DATA_CARD.md`. **No corpus text is committed or redistributed**: `data/` is git-ignored. The corpus stays inside the course, as the brief requires.
