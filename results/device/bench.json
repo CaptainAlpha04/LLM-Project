@@ -1,0 +1,71 @@
+{
+ "model": "D:\\Projects\\LLM\\checkpoints\\sft_cpt\\final",
+ "weights_mb_bf16": 942.3,
+ "cpu": [
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 0.812,
+   "decode_tok_s": 21.9,
+   "dtype": "float32",
+   "threads": 4,
+   "rss_mb": 2715
+  },
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 0.24,
+   "decode_tok_s": 21.8,
+   "dtype": "float32",
+   "threads": 8,
+   "rss_mb": 2716
+  },
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 0.247,
+   "decode_tok_s": 16.9,
+   "dtype": "float32",
+   "threads": 16,
+   "rss_mb": 2720
+  },
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 1.104,
+   "decode_tok_s": 23.0,
+   "dtype": "bfloat16",
+   "threads": 4,
+   "rss_mb": 1774
+  },
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 0.958,
+   "decode_tok_s": 27.3,
+   "dtype": "bfloat16",
+   "threads": 8,
+   "rss_mb": 1773
+  },
+  {
+   "prompt_tokens": 68,
+   "new_tokens": 128,
+   "first_token_s": 1.177,
+   "decode_tok_s": 19.2,
+   "dtype": "bfloat16",
+   "threads": 16,
+   "rss_mb": 1774
+  }
+ ],
+ "gpu": {
+  "prompt_tokens": 68,
+  "new_tokens": 128,
+  "first_token_s": 0.017,
+  "decode_tok_s": 69.6,
+  "dtype": "bfloat16",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "peak_vram_mb": 989
+ },
+ "params_m": 494.0,
+ "cpu_name": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+}

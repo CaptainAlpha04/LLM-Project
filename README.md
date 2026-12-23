@@ -4,6 +4,30 @@ CS 417 *Large Language Models* (NUST SEECS).
 
 * **Assignment 1** (this repo, done): a cleaned multi-GB Urdu corpus, a byte-level BPE tokenizer written from scratch (50,000 tokens), and an analysis of what it learned.
 * **Assignment 2** (next): a GPT-style model trained on that corpus and tokenizer.
+* **Semester project** (done): Qwen2.5-0.5B adapted into a bilingual Urdu–English assistant (see below).
+
+## Semester project: bilingual Urdu–English assistant
+
+Qwen2.5-0.5B, continually pre-trained on 150M tokens (75% Urdu from our A1 corpus, 25% English replay) and then
+instruction-tuned on 123k bilingual chats, all on one 8 GB laptop GPU. Code in `sp/`; reports in
+`docs/reports/` (`assignment_report.md`: the 4–6 page technical report for submission; `research_report.md`: the full research report); results, tables and figures in `results/`.
+
+| Model on the Hugging Face Hub | What it is |
+|---|---|
+| [CaptainAlpha04/qwen2.5-0.5b-urdu-chat](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat) | final assistant (CPT → SFT), ChatML like Qwen2.5-Instruct |
+| [CaptainAlpha04/qwen2.5-0.5b-urdu-cpt](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-cpt) | Urdu continual-pretraining checkpoint (base model, no chat tuning) |
+
+Headline results (full tables in `results/summary.md`): LLM-judge score 7.34/10 against 4.20 for Qwen2.5-0.5B-Instruct
+and 6.67 for Qwen2.5-3B-Instruct; English→Urdu chrF++ 37.7 against 9.5 and 21.6.
+
+```bash
+python -m sp.demo.app --model CaptainAlpha04/qwen2.5-0.5b-urdu-chat          # Gradio chat demo (GPU)
+python -m sp.demo.app --device cpu                                           # CPU only, on-device style
+bash scripts/sp_queue.sh                                                     # whole pipeline, resumable
+python -m sp.aggregate && python -m sp.report_figs                           # tables + figures
+python scripts/build_sp_report.py --kind assignment                          # technical report PDF
+python scripts/build_sp_report.py --kind research                            # research report PDF
+```
 
 Only the Python standard library, `regex`, `numpy` and `tqdm` are used in the tokenizer and normaliser. `tiktoken` / `tokenizers` appear **only** in `analysis/` for comparison, as the brief allows.
 
@@ -20,7 +44,9 @@ cleaning/             filters, MinHash dedup, pipeline, calibration, data-card r
 analysis/             Part C analysis and hand-picked inputs
 tests/                pytest suite (normaliser, tokenizer, fast == reference)
 scripts/              repo hygiene tools
-docs/                 brief (PDF + Markdown), research notes, plans
+sp/                   semester project: data builders, CPT/SFT training, evals, demo, HF publishing
+results/              semester-project metrics, tables (summary.md) and figures
+docs/                 brief (PDF + Markdown), research notes, plans, reports
 artifacts/            trained tokenizer (merges in order) + human-readable vocab
 data/                 (git-ignored) raw, interim, cleaned and final corpus files
 ```

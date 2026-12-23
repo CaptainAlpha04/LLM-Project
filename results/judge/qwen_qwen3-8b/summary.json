@@ -1,0 +1,80 @@
+{
+  "base": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 2.578125,
+    "helpfulness": 2.3125,
+    "fluency": 4.015625,
+    "language": 6.109375,
+    "overall_task=qa": 3.03125,
+    "overall_task=summarization": 3.1875,
+    "overall_task=translation": 1.0625,
+    "overall_lang=en": 4.09375,
+    "overall_lang=ur": 1.0625
+  },
+  "instruct": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 4.203125,
+    "helpfulness": 3.90625,
+    "fluency": 5.734375,
+    "language": 7.578125,
+    "overall_task=qa": 4.9375,
+    "overall_task=summarization": 5.625,
+    "overall_task=translation": 1.3125,
+    "overall_lang=en": 7.03125,
+    "overall_lang=ur": 1.375
+  },
+  "sft_base": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 7.0625,
+    "helpfulness": 6.1875,
+    "fluency": 8.28125,
+    "language": 9.453125,
+    "overall_task=qa": 7.71875,
+    "overall_task=summarization": 6.9375,
+    "overall_task=translation": 5.875,
+    "overall_lang=en": 8.375,
+    "overall_lang=ur": 5.75
+  },
+  "sft_cpt": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 7.34375,
+    "helpfulness": 6.46875,
+    "fluency": 8.359375,
+    "language": 9.4375,
+    "overall_task=qa": 7.875,
+    "overall_task=summarization": 7.3125,
+    "overall_task=translation": 6.3125,
+    "overall_lang=en": 7.9375,
+    "overall_lang=ur": 6.75
+  },
+  "instruct_1.5b": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 5.578125,
+    "helpfulness": 5.1875,
+    "fluency": 6.703125,
+    "language": 8.625,
+    "overall_task=qa": 5.6875,
+    "overall_task=summarization": 7.5625,
+    "overall_task=translation": 3.375,
+    "overall_lang=en": 8.65625,
+    "overall_lang=ur": 2.5
+  },
+  "instruct_3b": {
+    "n_scored": 64,
+    "n_failed": 0,
+    "overall": 6.671875,
+    "helpfulness": 6.140625,
+    "fluency": 7.3125,
+    "language": 8.796875,
+    "overall_task=qa": 6.84375,
+    "overall_task=summarization": 7.9375,
+    "overall_task=translation": 5.0625,
+    "overall_lang=en": 9.25,
+    "overall_lang=ur": 4.09375
+  }
+}
