@@ -1,0 +1,269 @@
+{
+  "stages": {
+    "train:abl_ur0.75": {
+      "wall_h": 0.76,
+      "gpu_busy_h": 0.67,
+      "energy_kwh": 0.055,
+      "avg_power_w": 72.5,
+      "peak_mem_gib": 7.13,
+      "first": "2026-12-20T21:04:05",
+      "last": "2026-12-20T21:49:42"
+    },
+    "ppl:abl_ur0.75": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.01,
+      "energy_kwh": 0.001,
+      "avg_power_w": 39.8,
+      "peak_mem_gib": 1.75,
+      "first": "2026-12-20T21:49:42",
+      "last": "2026-12-20T21:51:42"
+    },
+    "mcq:abl_ur0.75": {
+      "wall_h": 0.04,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.003,
+      "avg_power_w": 64.3,
+      "peak_mem_gib": 2.07,
+      "first": "2026-12-20T21:51:42",
+      "last": "2026-12-20T21:54:12"
+    },
+    "train:abl_ur0.9": {
+      "wall_h": 1.11,
+      "gpu_busy_h": 1.01,
+      "energy_kwh": 0.079,
+      "avg_power_w": 71.3,
+      "peak_mem_gib": 6.95,
+      "first": "2026-12-20T21:54:12",
+      "last": "2026-12-20T23:00:58"
+    },
+    "ppl:abl_ur0.9": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.002,
+      "avg_power_w": 52.3,
+      "peak_mem_gib": 1.75,
+      "first": "2026-12-20T23:00:58",
+      "last": "2026-12-20T23:02:58"
+    },
+    "mcq:abl_ur0.9": {
+      "wall_h": 0.05,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.003,
+      "avg_power_w": 59.7,
+      "peak_mem_gib": 2.07,
+      "first": "2026-12-20T23:02:58",
+      "last": "2026-12-20T23:05:43"
+    },
+    "train:abl_ur1.0": {
+      "wall_h": 1.06,
+      "gpu_busy_h": 1.0,
+      "energy_kwh": 0.08,
+      "avg_power_w": 75.2,
+      "peak_mem_gib": 6.95,
+      "first": "2026-12-20T23:05:43",
+      "last": "2026-12-21T00:09:28"
+    },
+    "ppl:abl_ur1.0": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.002,
+      "avg_power_w": 52.3,
+      "peak_mem_gib": 1.75,
+      "first": "2026-12-21T00:09:28",
+      "last": "2026-12-21T00:11:28"
+    },
+    "mcq:abl_ur1.0": {
+      "wall_h": 0.05,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.003,
+      "avg_power_w": 61.7,
+      "peak_mem_gib": 2.07,
+      "first": "2026-12-21T00:11:28",
+      "last": "2026-12-21T00:14:13"
+    },
+    "train:sft_base": {
+      "wall_h": 6.51,
+      "gpu_busy_h": 5.78,
+      "energy_kwh": 0.46,
+      "avg_power_w": 70.6,
+      "peak_mem_gib": 7.81,
+      "first": "2026-12-21T00:14:13",
+      "last": "2026-12-21T22:57:41"
+    },
+    "train:cpt_main": {
+      "wall_h": 8.23,
+      "gpu_busy_h": 7.62,
+      "energy_kwh": 0.616,
+      "avg_power_w": 74.8,
+      "peak_mem_gib": 6.41,
+      "first": "2026-12-21T22:57:41",
+      "last": "2026-12-22T18:39:09"
+    },
+    "train:sft_cpt": {
+      "wall_h": 6.22,
+      "gpu_busy_h": 5.54,
+      "energy_kwh": 0.45,
+      "avg_power_w": 72.4,
+      "peak_mem_gib": 7.87,
+      "first": "2026-12-22T18:39:09",
+      "last": "2026-12-23T09:35:40"
+    },
+    "ppl:base": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.002,
+      "avg_power_w": 52.2,
+      "peak_mem_gib": 1.85,
+      "first": "2026-12-23T09:35:40",
+      "last": "2026-12-23T09:37:40"
+    },
+    "gen:base": {
+      "wall_h": 0.71,
+      "gpu_busy_h": 0.06,
+      "energy_kwh": 0.024,
+      "avg_power_w": 33.2,
+      "peak_mem_gib": 4.33,
+      "first": "2026-12-23T09:37:40",
+      "last": "2026-12-23T10:20:25"
+    },
+    "ppl:instruct": {
+      "wall_h": 0.02,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.001,
+      "avg_power_w": 58.3,
+      "peak_mem_gib": 1.85,
+      "first": "2026-12-23T10:20:25",
+      "last": "2026-12-23T10:21:55"
+    },
+    "gen:instruct": {
+      "wall_h": 0.65,
+      "gpu_busy_h": 0.06,
+      "energy_kwh": 0.022,
+      "avg_power_w": 33.7,
+      "peak_mem_gib": 4.33,
+      "first": "2026-12-23T10:21:55",
+      "last": "2026-12-23T11:00:40"
+    },
+    "ppl:cpt_main": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.001,
+      "avg_power_w": 47.3,
+      "peak_mem_gib": 1.85,
+      "first": "2026-12-23T11:00:40",
+      "last": "2026-12-23T11:02:25"
+    },
+    "mcq:cpt_main": {
+      "wall_h": 0.05,
+      "gpu_busy_h": 0.04,
+      "energy_kwh": 0.002,
+      "avg_power_w": 50.7,
+      "peak_mem_gib": 2.23,
+      "first": "2026-12-23T11:02:25",
+      "last": "2026-12-23T11:05:10"
+    },
+    "ppl:sft_cpt": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.001,
+      "avg_power_w": 47.5,
+      "peak_mem_gib": 1.85,
+      "first": "2026-12-23T11:05:10",
+      "last": "2026-12-23T11:06:55"
+    },
+    "mcq:sft_cpt": {
+      "wall_h": 0.04,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.003,
+      "avg_power_w": 72.2,
+      "peak_mem_gib": 2.23,
+      "first": "2026-12-23T11:06:55",
+      "last": "2026-12-23T11:09:10"
+    },
+    "gen:sft_cpt": {
+      "wall_h": 0.54,
+      "gpu_busy_h": 0.04,
+      "energy_kwh": 0.017,
+      "avg_power_w": 30.8,
+      "peak_mem_gib": 4.33,
+      "first": "2026-12-23T11:09:10",
+      "last": "2026-12-23T11:41:26"
+    },
+    "ppl:sft_base": {
+      "wall_h": 0.03,
+      "gpu_busy_h": 0.02,
+      "energy_kwh": 0.002,
+      "avg_power_w": 58.8,
+      "peak_mem_gib": 1.85,
+      "first": "2026-12-23T11:41:26",
+      "last": "2026-12-23T11:43:11"
+    },
+    "mcq:sft_base": {
+      "wall_h": 0.05,
+      "gpu_busy_h": 0.03,
+      "energy_kwh": 0.003,
+      "avg_power_w": 60.8,
+      "peak_mem_gib": 2.23,
+      "first": "2026-12-23T11:43:11",
+      "last": "2026-12-23T11:45:56"
+    },
+    "gen:sft_base": {
+      "wall_h": 0.54,
+      "gpu_busy_h": 0.05,
+      "energy_kwh": 0.018,
+      "avg_power_w": 32.6,
+      "peak_mem_gib": 4.33,
+      "first": "2026-12-23T11:45:56",
+      "last": "2026-12-23T12:18:26"
+    },
+    "mcq:instruct_1.5b": {
+      "wall_h": 0.12,
+      "gpu_busy_h": 0.11,
+      "energy_kwh": 0.008,
+      "avg_power_w": 72.8,
+      "peak_mem_gib": 5.76,
+      "first": "2026-12-23T12:18:26",
+      "last": "2026-12-23T12:25:26"
+    },
+    "gen:instruct_1.5b": {
+      "wall_h": 0.72,
+      "gpu_busy_h": 0.12,
+      "energy_kwh": 0.026,
+      "avg_power_w": 35.7,
+      "peak_mem_gib": 7.94,
+      "first": "2026-12-23T12:25:26",
+      "last": "2026-12-23T14:59:01"
+    },
+    "mcq:instruct_3b": {
+      "wall_h": 0.75,
+      "gpu_busy_h": 0.72,
+      "energy_kwh": 0.037,
+      "avg_power_w": 48.7,
+      "peak_mem_gib": 7.95,
+      "first": "2026-12-23T14:59:01",
+      "last": "2026-12-23T19:57:19"
+    },
+    "gen:instruct_3b": {
+      "wall_h": 1.79,
+      "gpu_busy_h": 0.49,
+      "energy_kwh": 0.068,
+      "avg_power_w": 37.8,
+      "peak_mem_gib": 7.95,
+      "first": "2026-12-23T19:57:19",
+      "last": "2026-12-23T21:44:34"
+    },
+    "judge": {
+      "wall_h": 0.72,
+      "gpu_busy_h": 0.49,
+      "energy_kwh": 0.027,
+      "avg_power_w": 37.0,
+      "peak_mem_gib": 7.93,
+      "first": "2026-12-23T21:44:34",
+      "last": "2026-12-23T22:28:04"
+    }
+  },
+  "total": {
+    "wall_h": 30.94,
+    "energy_kwh": 2.016
+  }
+}

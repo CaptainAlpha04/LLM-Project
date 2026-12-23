@@ -1,0 +1,22 @@
+{
+  "judge": {
+    "lang_consistency": 0.984375,
+    "minutes": 4.808005432287852
+  },
+  "translation": {
+    "lang_consistency": 0.98,
+    "minutes": 17.422179690996806,
+    "chrf++_en->ur": 9.505425904177413,
+    "chrf++_ur->en": 26.49465114817432
+  },
+  "summarization": {
+    "lang_consistency": 0.9533333333333334,
+    "minutes": 4.813337612152099,
+    "chrf++": 27.24092772864945
+  },
+  "gsm8k": {
+    "lang_consistency": 1.0,
+    "minutes": 11.415584262212118,
+    "accuracy": 0.464
+  }
+}
