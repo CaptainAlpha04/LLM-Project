@@ -6,8 +6,8 @@ with headless Edge (page numbers in the footer).
 
 Usage::
 
-    python scripts/build_sp_report.py --md docs/reports/semester_report.md \\
-        --out submission/CS417_SP_Group2_Report.pdf
+    python scripts/build_sp_report.py --kind assignment   # 4-6 page submission report
+    python scripts/build_sp_report.py --kind research     # full research report
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ COVER = """
   <div class="gap"></div>
   <div>CS 417: Large Language Models (2+1)</div>
   <div class="gap"></div>
-  <div class="title">Semester Project<br>Small but Fluent: Adapting Qwen2.5-0.5B into a<br>Bilingual Urdu–English Assistant</div>
+  <div class="title">Semester Project: {kind}<br>Small but Fluent: Adapting Qwen2.5-0.5B into a<br>Bilingual Urdu–English Assistant</div>
   <div class="gap"></div>
   <div class="label">Submitted by</div>
   <div>Muhammad Ali Imran (Qalam ID 455280), BSCS 13E, Group 2</div>
@@ -56,7 +56,7 @@ h3 { font-size: 11pt; margin: 10px 0 3px; }
 table { font-size: 9.5pt; page-break-inside: avoid; margin: 6px 0 8px; }
 th, td { padding: 2px 5px; }
 figure { margin: 8px 0; }
-figure img { width: 94%; }
+figure img { width: 88%; }
 figcaption { text-align: left; font-size: 10pt; }
 p.tcap { font-size: 10pt; margin-top: -6px; text-align: left; }
 h2 + p, h3 + p { margin-top: 0; }
@@ -64,7 +64,13 @@ td, th { white-space: normal; }
 """
 
 
-def build_html(md_text: str, root: Path) -> str:
+KINDS = {
+    "assignment": ("Technical Report", "docs/reports/assignment_report.md", "submission/CS417_SP_Group2_Technical_Report.pdf"),
+    "research": ("Research Report", "docs/reports/research_report.md", "submission/CS417_SP_Group2_Research_Report.pdf"),
+}
+
+
+def build_html(md_text: str, root: Path, kind: str = "Technical Report") -> str:
     logo_uri = "data:image/svg+xml;base64," + base64.b64encode(LOGO.read_bytes()).decode()
 
     def figure(m: re.Match) -> str:
@@ -81,18 +87,21 @@ def build_html(md_text: str, root: Path) -> str:
     body = "".join(part if part.startswith(("<pre>", "<img")) else
                    _URDU_RUN.sub(lambda m: f'<span class="ur">{m.group(0)}</span>', part) for part in parts)
     return ("<!doctype html><html><head><meta charset='utf-8'>"
-            f"<style>{CSS}{EXTRA_CSS}</style></head><body>{COVER.replace('{logo}', logo_uri)}{body}</body></html>")
+            f"<style>{CSS}{EXTRA_CSS}</style></head><body>{COVER.replace('{logo}', logo_uri).replace('{kind}', kind)}{body}</body></html>")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--md", type=Path, default=Path("docs/reports/semester_report.md"))
-    ap.add_argument("--out", type=Path, default=Path("submission/CS417_SP_Group2_Report.pdf"))
+    ap.add_argument("--kind", choices=list(KINDS), default="assignment")
+    ap.add_argument("--md", type=Path, default=None, help="override the kind's Markdown source")
+    ap.add_argument("--out", type=Path, default=None, help="override the kind's output PDF")
     ap.add_argument("--keep-html", action="store_true")
     a = ap.parse_args()
+    label, md_default, out_default = KINDS[a.kind]
+    a.md, a.out = a.md or Path(md_default), a.out or Path(out_default)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     html_path = a.out.with_suffix(".html")
-    html_path.write_text(build_html(a.md.read_text(encoding="utf-8"), Path(".")), encoding="utf-8")
+    html_path.write_text(build_html(a.md.read_text(encoding="utf-8"), Path("."), label), encoding="utf-8")
     browser = next(b for b in BROWSERS if Path(b).exists() or shutil.which(b))
     subprocess.run([browser, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     "--virtual-time-budget=15000", f"--print-to-pdf={a.out.resolve()}",

@@ -9,8 +9,8 @@ CS 417 *Large Language Models* (NUST SEECS).
 ## Semester project: bilingual Urdu–English assistant
 
 Qwen2.5-0.5B, continually pre-trained on 150M tokens (75% Urdu from our A1 corpus, 25% English replay) and then
-instruction-tuned on 123k bilingual chats, all on one 8 GB laptop GPU. Code in `sp/`; report in
-`docs/reports/semester_report.md`; results, tables and figures in `results/`.
+instruction-tuned on 123k bilingual chats, all on one 8 GB laptop GPU. Code in `sp/`; reports in
+`docs/reports/` (`assignment_report.md`: the 4–6 page technical report for submission; `research_report.md`: the full research report); results, tables and figures in `results/`.
 
 | Model on the Hugging Face Hub | What it is |
 |---|---|
@@ -25,7 +25,8 @@ python -m sp.demo.app --model CaptainAlpha04/qwen2.5-0.5b-urdu-chat          # G
 python -m sp.demo.app --device cpu                                           # CPU only, on-device style
 bash scripts/sp_queue.sh                                                     # whole pipeline, resumable
 python -m sp.aggregate && python -m sp.report_figs                           # tables + figures
-python scripts/build_sp_report.py                                            # report PDF
+python scripts/build_sp_report.py --kind assignment                          # technical report PDF
+python scripts/build_sp_report.py --kind research                            # research report PDF
 ```
 
 Only the Python standard library, `regex`, `numpy` and `tqdm` are used in the tokenizer and normaliser. `tiktoken` / `tokenizers` appear **only** in `analysis/` for comparison, as the brief allows.
