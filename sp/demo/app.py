@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import queue
 import re
 from threading import Thread
 
@@ -24,6 +25,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStream
 
 import sp.paths as P
 
+MAX_INPUT_TOKENS = 3072   # prompt budget (history is trimmed from the oldest turn)
+MAX_CHARS = 8000          # per message
+GEN_TIMEOUT_S = 120       # longest wait for the next token before giving up
 ARABIC = re.compile(r"[\u0600-\u06FF]")
 EXAMPLES = [
     "پاکستان کے شمالی علاقوں کی سیر کے لیے کون سا موسم بہترین ہے؟",
@@ -49,18 +53,37 @@ class Chat:
         self.name = path
 
     def stream(self, history: list[dict], system: str, temperature: float, max_new: int):
-        msgs = ([{"role": "system", "content": system}] if system.strip() else []) + history
-        text = self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-        enc = self.tok(text, return_tensors="pt", add_special_tokens=False).to(self.device)
-        streamer = TextIteratorStreamer(self.tok, skip_prompt=True, skip_special_tokens=True)
-        kw = dict(**enc, streamer=streamer, max_new_tokens=max_new, eos_token_id=self.stop,
+        sys_msgs = [{"role": "system", "content": system[:MAX_CHARS]}] if system.strip() else []
+        history = [{**m, "content": m["content"][:MAX_CHARS]} for m in history]
+        # Drop the oldest turns until the prompt fits, so a long chat cannot exhaust memory.
+        while True:
+            text = self.tok.apply_chat_template(sys_msgs + history, tokenize=False, add_generation_prompt=True)
+            enc = self.tok(text, return_tensors="pt", add_special_tokens=False)
+            if enc["input_ids"].shape[1] <= MAX_INPUT_TOKENS or len(history) <= 1:
+                break
+            history = history[2:] if len(history) > 2 else history[1:]
+        enc = {k: v[:, -MAX_INPUT_TOKENS:].to(self.device) for k, v in enc.items()}
+        streamer = TextIteratorStreamer(self.tok, skip_prompt=True, skip_special_tokens=True, timeout=GEN_TIMEOUT_S)
+        kw = dict(**enc, streamer=streamer, max_new_tokens=min(int(max_new), 1024), eos_token_id=self.stop,
                   pad_token_id=self.tok.pad_token_id, repetition_penalty=1.05)
         kw.update(do_sample=True, temperature=temperature, top_p=0.9) if temperature > 0 else kw.update(do_sample=False)
-        Thread(target=self.model.generate, kwargs=kw, daemon=True).start()
+
+        def run() -> None:
+            try:
+                self.model.generate(**kw)
+            except Exception as e:  # never leave the UI waiting on a dead worker
+                print(f"generation failed: {e!r}", flush=True)
+            finally:
+                streamer.end()
+
+        Thread(target=run, daemon=True).start()
         out = ""
-        for piece in streamer:
-            out += piece
-            yield out
+        try:
+            for piece in streamer:
+                out += piece
+                yield out
+        except queue.Empty:
+            yield out + "\n\n[generation timed out]"
 
 
 def main() -> None:
@@ -81,7 +104,7 @@ def main() -> None:
                     "Ask in Urdu or English; the model answers in the language you use (or the one you ask for).")
         with gr.Row():
             bots = [gr.Chatbot(label=m.name, height=520) for m in models]
-        msg = gr.Textbox(placeholder="اپنا سوال لکھیں… / Type your message…", label="Message", rtl=False)
+        msg = gr.Textbox(placeholder="اپنا سوال لکھیں… / Type your message…", label="Message", rtl=False, max_length=MAX_CHARS)
         with gr.Accordion("Settings", open=False):
             system = gr.Textbox(value="", label="System prompt (optional)")
             temp = gr.Slider(0.0, 1.2, value=0.3, step=0.05, label="Temperature (0 = greedy)")

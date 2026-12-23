@@ -70,12 +70,17 @@ def main() -> None:
                                       encoding="utf-8")
     api = HfApi()
     api.create_repo(a.repo, private=not a.public, exist_ok=True)
+    # create_repo(exist_ok=True) leaves an existing repo's visibility alone, so check the real setting.
+    private = api.repo_info(a.repo).private
+    if not a.public and not private:
+        raise SystemExit(f"{a.repo} is public but --public was not given; refusing to upload. "
+                         "Make it private on the Hub (or pass --public) and retry.")
     if a.card_only:
         api.upload_file(path_or_fileobj=str(a.ckpt / "README.md"), path_in_repo="README.md", repo_id=a.repo,
                         commit_message="Update model card")
     else:
         api.upload_folder(folder_path=str(a.ckpt), repo_id=a.repo, commit_message="Upload model")
-    print(json.dumps({"repo": f"https://huggingface.co/{a.repo}", "private": not a.public}))
+    print(json.dumps({"repo": f"https://huggingface.co/{a.repo}", "private": api.repo_info(a.repo).private}))
 
 
 if __name__ == "__main__":

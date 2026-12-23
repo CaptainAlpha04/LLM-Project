@@ -2,6 +2,8 @@
 
 We adapt Qwen2.5-0.5B, a 494M-parameter model trained mostly on English and Chinese, into a bilingual Urdu–English instruction assistant on a single 8 GB laptop GPU. The pipeline has two stages. First, full-parameter continual pre-training (CPT) on 150M tokens: 75% cleaned Urdu from our Assignment 1 corpus and 25% FineWeb-Edu English replay. Second, two epochs of ChatML supervised fine-tuning (SFT) on 123k bilingual instructions. CPT cuts held-out Urdu perplexity from 12.49 to 3.86, while English perplexity rises by 17%. Graded by a Qwen3-8B judge on 64 prompts, the final model scores 7.34 out of 10, against 4.20 for Qwen2.5-0.5B-Instruct and 6.67 for Qwen2.5-3B-Instruct, a model six times larger. On Urdu prompts alone the gap is wider: 6.75 against 4.09 for the 3B model. English→Urdu translation chrF++ rises from 9.5 for the official 0.5B chat model to 37.7, against 21.6 for the 3B model. Two ablations answer the brief's research questions. A mix sweep (Q1) shows that more Urdu monotonically lowers Urdu perplexity and raises English perplexity, with the steepest English cost above 90% Urdu. CPT→SFT beats SFT-only on Urdu generation (Q2) but loses 4–8 points on English knowledge benchmarks. We report the cost of every stage (26 GPU-hours, about 2 kWh) and show that the model runs at reading speed on a laptop CPU in under 2 GB of memory, making it a practical candidate for on-device Urdu assistants.
 
+**Code:** [github.com/CaptainAlpha04/LLM-Project](https://github.com/CaptainAlpha04/LLM-Project). **Model:** [CaptainAlpha04/qwen2.5-0.5b-urdu-chat](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat) on the Hugging Face Hub.
+
 ## 1. Introduction
 
 Urdu has more than 230 million speakers, but it is a small share of the web text that open models are trained on. Small open models, the kind that can run on a phone, are the most affected. Qwen2.5-0.5B-Instruct answers most Urdu questions in broken Urdu, in English, or in a loop of repeated words, and scores 1.4 out of 10 on our Urdu judge prompts. The same model is fluent in English (7.0 out of 10).
@@ -16,7 +18,7 @@ Our contributions are:
 1. A reproducible two-stage pipeline that trains all 494M parameters on one 8 GB consumer GPU. It uses pure-bf16 training with stochastic rounding, 8-bit AdamW and a fused loss kernel, and survives laptop shutdowns through 15-minute checkpoints (Section 4).
 2. A controlled answer to Q1 from five CPT mixes, each trained on 20M tokens, and to Q2 from two SFT runs that differ only in their starting weights (Section 6).
 3. A broad evaluation: perplexity, four multiple-choice benchmarks in both languages, translation, summarization, math, and an LLM judge. It compares against the base model, the official 0.5B chat model, and the 1.5B and 3B chat models (Section 6).
-4. An on-device analysis covering memory, speed and a deployment path (Section 7), together with released weights and a live demo (Appendix A).
+4. An on-device analysis covering memory, speed and a deployment path (Section 7), together with released weights ([CaptainAlpha04/qwen2.5-0.5b-urdu-chat](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat)), the full code ([github.com/CaptainAlpha04/LLM-Project](https://github.com/CaptainAlpha04/LLM-Project)) and a live demo (Appendix A).
 
 ## 2. Related work
 
@@ -261,9 +263,9 @@ Continual pre-training on 150M tokens with a 25% English replay buffer, followed
 
 ## Appendix A: Reproducibility and deliverables
 
-**Weights.** The weights are on the Hugging Face Hub, private until release: `CaptainAlpha04/qwen2.5-0.5b-urdu-chat` (CPT→SFT, the assistant) and `CaptainAlpha04/qwen2.5-0.5b-urdu-cpt` (CPT only, a base model for further fine-tuning).
+**Weights.** Both models are on the Hugging Face Hub: [CaptainAlpha04/qwen2.5-0.5b-urdu-chat](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat) (CPT→SFT, the assistant) and [CaptainAlpha04/qwen2.5-0.5b-urdu-cpt](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-cpt) (CPT only, a base model for further fine-tuning). Each model card links back to the code.
 
-**Code.** Everything is in the `sp/` package of the project repository. The `scripts/sp_queue.sh` script runs the whole pipeline end to end and resumes after any interruption:
+**Code.** Everything is in the `sp/` package of the project repository, [github.com/CaptainAlpha04/LLM-Project](https://github.com/CaptainAlpha04/LLM-Project). The `scripts/sp_queue.sh` script runs the whole pipeline end to end and resumes after any interruption:
 
 ```
 python -m sp.data.download && python -m sp.data.build_cpt all && python -m sp.data.build_sft
