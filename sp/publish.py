@@ -46,11 +46,16 @@ Use exactly like Qwen2.5-0.5B-Instruct (same ChatML template). It replies in the
 A 0.5B model: fluent but prone to factual errors (hallucination), weak at multi-step reasoning,
 and limited world knowledge, especially about recent events. Not for high-stakes use.
 
+**Training-data licences.** The weights inherit Qwen2.5's Apache 2.0 licence, but some instruction data
+(translated Alpaca, CC BY-NC 4.0; XL-Sum, CC BY-NC-SA 4.0) is non-commercial, so use these weights for research
+and education. No training text is redistributed here.
+
 Built for CS 417 (Large Language Models), NUST SEECS.
 
 - Code, data pipeline, evaluation and report: [github.com/CaptainAlpha04/LLM-Project](https://github.com/CaptainAlpha04/LLM-Project) (`sp/`)
 - Chat model: [CaptainAlpha04/qwen2.5-0.5b-urdu-chat](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat)
 - CPT-only base model: [CaptainAlpha04/qwen2.5-0.5b-urdu-cpt](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-cpt)
+- Reports (PDF): [technical report](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat/blob/main/reports/CS417_SP_Group2_Technical_Report.pdf) · [research report](https://huggingface.co/CaptainAlpha04/qwen2.5-0.5b-urdu-chat/blob/main/reports/CS417_SP_Group2_Research_Report.pdf)
 """
 
 
