@@ -9,8 +9,8 @@ CS 417 *Large Language Models* (NUST SEECS).
 ## Semester project: bilingual Urdu–English assistant
 
 Qwen2.5-0.5B, continually pre-trained on 150M tokens (75% Urdu from our A1 corpus, 25% English replay) and then
-instruction-tuned on 123k bilingual chats, all on one 8 GB laptop GPU. Code in `sp/`; reports in
-`docs/reports/` (`assignment_report.md`: the 4–6 page technical report for submission; `research_report.md`: the full research report); results, tables and figures in `results/`.
+instruction-tuned on 123k bilingual chats, all on one 8 GB laptop GPU. Code in `sp/`. Reports: [technical report (PDF, 4–6 pages)](docs/reports/CS417_SP_Group2_Technical_Report.pdf) and
+[research report (PDF)](docs/reports/CS417_SP_Group2_Research_Report.pdf), with Markdown sources `assignment_report.md` and `research_report.md` in `docs/reports/`; results, tables and figures in `results/`.
 
 | Model on the Hugging Face Hub | What it is |
 |---|---|
